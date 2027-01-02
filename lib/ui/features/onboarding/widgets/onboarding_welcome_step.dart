@@ -43,16 +43,16 @@ class OnboardingWelcomeStep extends StatelessWidget {
     required this.onAccentSeedColorChanged,
   });
 
-  Color _resolvedSeedColor(BuildContext context) {
+  Color _resolvedSeedColor() {
     final argb = parseSeedColorText(accentSeedColor);
     if (argb != null) return Color(argb);
-    return context.colors.primary;
+    return AppTheme.defaultAccentSeed;
   }
 
   Future<void> _pickSeedColor(BuildContext context) async {
     final picked = await AppColorPickerDialog.show(
       context,
-      initialColor: _resolvedSeedColor(context),
+      initialColor: _resolvedSeedColor(),
       title: context.l10n.settingsAccentSeed,
     );
     if (picked == null) return;
@@ -65,7 +65,6 @@ class OnboardingWelcomeStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -163,11 +162,8 @@ class OnboardingWelcomeStep extends StatelessWidget {
                 title: l10n.settingsAccentSeed,
                 keepInline: true,
                 control: _SeedColorTrigger(
-                  color: _resolvedSeedColor(context),
-                  hexLabel:
-                      accentSeedColor ??
-                      seedColorText(colors.primary.toARGB32()) ??
-                      '',
+                  color: _resolvedSeedColor(),
+                  hexLabel: accentSeedColor ?? kDefaultAccentSeedHex,
                   onTap: () => _pickSeedColor(context),
                 ),
               ),

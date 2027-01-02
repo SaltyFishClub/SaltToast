@@ -2,7 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import 'package:novelai_harness/data/models/app_config.dart' show seedColorText;
+import 'package:novelai_harness/data/models/app_config.dart'
+    show kDefaultAccentSeedArgb, seedColorText;
 import 'package:novelai_harness/ui/core/context_l10n.dart';
 import 'package:novelai_harness/ui/core/theme/app_tokens.dart';
 import 'package:novelai_harness/ui/core/theme/theme_context_extensions.dart';
@@ -20,7 +21,7 @@ import 'package:novelai_harness/ui/core/widgets/app_transitions.dart';
 ///
 /// 返回值：`Future<Color?>`，由调用方决定如何应用 (主题种子色等)。
 class AppColorPickerDialog extends StatefulWidget {
-  /// 初始颜色 (缺省 Notion 蓝)
+  /// 初始颜色 (缺省摩卡棕 #B18164)
   final Color initialColor;
 
   /// 自定义弹窗标题 (未指定时使用通用「选择颜色」)
@@ -45,7 +46,7 @@ class AppColorPickerDialog extends StatefulWidget {
     return AppDialogScaffold.show<Color>(
       context: context,
       builder: (ctx) => AppColorPickerDialog(
-        initialColor: initialColor ?? const Color(0xFF0075DE),
+        initialColor: initialColor ?? const Color(kDefaultAccentSeedArgb),
         title: title,
         presets: presets,
       ),

@@ -17,6 +17,9 @@ class AppTheme {
   static const Color paperWarmth = Color(0xFFF6F5F4); // Page canvas / 暖纸底色
   static const Color pureWhite = Color(0xFFFFFFFF); // Card surfaces / 纯白卡片
   static const Color notionBlue = Color(0xFF0075DE); // Primary CTA fill / 核心操作蓝
+  static const Color defaultAccentSeed = Color(
+    kDefaultAccentSeedArgb,
+  ); // 出厂默认强调色种子 / 摩卡棕 (#B18164)
   static const Color skyTint = Color(0xFFE6F3FE); // Ghost CTA bg / 浅蓝底
   static const Color signalBlue = Color(0xFF097FE8);
   static const Color skyWash = Color(0xFF62AEF0);
@@ -104,9 +107,11 @@ class AppTheme {
     final isDark = brightness == Brightness.dark;
     final Color? resolvedSeed = switch (accent?.mode) {
       AppAccentMode.defaultBlue => null,
-      // 系统强调色在原生平台不可用或尚未返回前，先以默认种子色走 MD3 推导管线
-      AppAccentMode.system || null => accent?.seed ?? notionBlue,
-      AppAccentMode.adaptive || AppAccentMode.manual => accent?.seed,
+      // 手动模式未指定自定义种子，或系统强调色尚未返回前，使用出厂默认种子色 (#B18164) 走 MD3 推导管线
+      AppAccentMode.system ||
+      AppAccentMode.manual ||
+      null => accent?.seed ?? defaultAccentSeed,
+      AppAccentMode.adaptive => accent?.seed,
     };
     return buildTheme(
       brightness,

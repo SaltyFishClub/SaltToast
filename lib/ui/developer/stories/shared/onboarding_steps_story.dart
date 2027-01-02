@@ -37,7 +37,7 @@ class _OnboardingStepsStoryState extends State<_OnboardingStepsStory>
   OnboardingStep _step = OnboardingStep.welcome;
   AppLocalePreference _locale = AppLocalePreference.system;
   AppThemeModePreference _themeMode = AppThemeModePreference.system;
-  AppAccentMode _accentMode = AppAccentMode.system;
+  AppAccentMode _accentMode = AppAccentMode.manual;
   String? _seedColor;
 
   @override

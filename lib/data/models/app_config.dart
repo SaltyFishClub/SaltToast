@@ -338,7 +338,7 @@ class AppConfig {
     this.defaultCfgRescale = 0.0,
     this.opusFreeMode = true,
     this.themeMode = AppThemeModePreference.light,
-    this.accentMode = AppAccentMode.system,
+    this.accentMode = AppAccentMode.manual,
     this.accentVariant = AppAccentVariant.tonalSpot,
     this.accentSeedColor,
     this.backgroundMode = AppBackgroundMode.followAccent,

@@ -43,18 +43,22 @@ String localePreferenceStorage(AppLocalePreference locale) => switch (locale) {
   AppLocalePreference.en => 'en',
 };
 
-/// 主题强调色来源 (跟随系统强调色 / 默认 Notion 蓝 / 跟随当前图片自适应 / 手动指定种子色)
+/// 出厂默认强调色种子 (摩卡棕 #B18164)
+const int kDefaultAccentSeedArgb = 0xFFB18164;
+const String kDefaultAccentSeedHex = '#B18164';
+
+/// 主题强调色来源 (跟随系统强调色 / 经典 Notion 蓝 / 跟随当前图片自适应 / 手动指定种子色)
 ///
 /// 纯 Dart 枚举；种子色推导与主题注入见 ui/core/theme/m3_accent_tokens.dart。
 enum AppAccentMode { system, defaultBlue, adaptive, manual }
 
-/// 存储字符串 → 枚举 (未知/缺失值默认使用系统强调色作为种子色)
+/// 存储字符串 → 枚举 (未知/缺失值默认使用手动种子色 #B18164)
 AppAccentMode parseAccentMode(String? raw) => switch (raw) {
   'system' => AppAccentMode.system,
   'default' => AppAccentMode.defaultBlue,
   'adaptive' => AppAccentMode.adaptive,
   'manual' => AppAccentMode.manual,
-  _ => AppAccentMode.system,
+  _ => AppAccentMode.manual,
 };
 
 /// 枚举 → 存储字符串

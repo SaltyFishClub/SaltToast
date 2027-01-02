@@ -421,13 +421,13 @@ class _ColorAndBackgroundSectionState extends State<_ColorAndBackgroundSection>
                     control: _AccentSeedSwatch(
                       color:
                           _seedColorOf(_draft.accentSeedColor) ??
-                          context.colors.primary,
+                          AppTheme.defaultAccentSeed,
                       onTap: () async {
                         final picked = await AppColorPickerDialog.show(
                           context,
                           initialColor:
                               _seedColorOf(_draft.accentSeedColor) ??
-                              context.colors.primary,
+                              AppTheme.defaultAccentSeed,
                         );
                         if (picked == null) return;
                         mutateDraft(() {

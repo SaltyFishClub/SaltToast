@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:novelai_harness/data/models/app_config.dart'
-    show AppAccentVariant, seedColorText;
+    show AppAccentVariant, kDefaultAccentSeedArgb, seedColorText;
 import 'package:novelai_harness/data/models/image_palette.dart';
 import 'package:novelai_harness/data/models/novelai_models.dart';
 import 'package:novelai_harness/ui/core/context_l10n.dart';
@@ -162,7 +162,7 @@ class _PaletteInspectorDialogState extends State<PaletteInspectorDialog> {
                                   initialColor: Color(
                                     _previewSeedArgb ??
                                         _palette?.seed ??
-                                        0xFF0075DE,
+                                        kDefaultAccentSeedArgb,
                                   ),
                                 );
                                 if (picked == null) return;

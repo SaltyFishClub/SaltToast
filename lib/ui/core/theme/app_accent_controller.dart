@@ -8,7 +8,7 @@ import 'package:novelai_harness/ui/core/theme/system_accent_color_channel.dart';
 /// 应用主题强调色全局单一事实源 (MD3 自适应与系统强调色取色)。
 ///
 /// - 持有来源模式 / 取色方案 / 当前种子色 / 背景模式与阴影强度；
-/// - 出厂默认使用系统强调色作为种子色 + 背景跟随强调色柔和微染；
+/// - 出厂默认使用手动种子色摩卡棕 (#B18164) + 背景跟随强调色柔和微染；
 /// - [StudioViewModel.updateConfig] 保存配置后调用 [syncFromConfig]；
 /// - 自适应模式下 ViewModel 在选图/生图后调用 [applyAdaptiveSeed] 注入图片主色；
 /// - `main.dart` 启动时调用 [initializeSystemAccent] 拉取并监听操作系统强调色；
@@ -122,11 +122,12 @@ class AppAccentController {
   Color? _systemSeed;
   bool _systemFetchInFlight = false;
 
-  /// 当前生效的强调色与背景色状态 (出厂默认：系统强调色 + 跟随强调色微染背景)
+  /// 当前生效的强调色与背景色状态 (出厂默认：摩卡棕 #B18164 种子色 + 跟随强调色微染背景)
   final ValueNotifier<AccentThemeState> state = ValueNotifier(
     const AccentThemeState(
-      mode: AppAccentMode.system,
+      mode: AppAccentMode.manual,
       variant: AppAccentVariant.tonalSpot,
+      seed: Color(kDefaultAccentSeedArgb),
       backgroundMode: AppBackgroundMode.followAccent,
     ),
   );
@@ -226,9 +227,10 @@ class AppAccentController {
       variant: config.accentVariant,
       // 默认蓝模式必须忽略持久化的旧种子：
       // 否则切回默认后旧种子仍被注入，看起来“切不回去”
-      seed: config.accentMode == AppAccentMode.defaultBlue || seedArgb == null
+      // 手动模式未指定自定义种子时使用出厂默认种子色 (#B18164)
+      seed: config.accentMode == AppAccentMode.defaultBlue
           ? null
-          : Color(seedArgb),
+          : Color(seedArgb ?? kDefaultAccentSeedArgb),
       backgroundMode: config.backgroundMode,
       customLightBackground: lightBg,
       customDarkBackground: darkBg,
@@ -259,13 +261,14 @@ class AppAccentController {
     );
   }
 
-  /// 测试辅助：复位为出厂默认态（系统强调色 + 跟随强调色微染背景）
+  /// 测试辅助：复位为出厂默认态（摩卡棕 #B18164 种子色 + 跟随强调色微染背景）
   @visibleForTesting
   void resetForTest() {
     _systemSeed = null;
     state.value = const AccentThemeState(
-      mode: AppAccentMode.system,
+      mode: AppAccentMode.manual,
       variant: AppAccentVariant.tonalSpot,
+      seed: Color(kDefaultAccentSeedArgb),
       backgroundMode: AppBackgroundMode.followAccent,
     );
   }
