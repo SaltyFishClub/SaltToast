@@ -805,18 +805,20 @@ class _AppPageSideBySideState extends State<AppPageSideBySide>
       child: widget.child,
     );
     if (_reduceMotion) {
-      return ClipRect(child: keyedChild);
+      return keyedChild;
     }
 
-    return ClipRect(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, innerChild) {
-          final t = widget.curve.transform(_controller.value).clamp(0.0, 1.0);
-          final opacity = _enterStartOpacity + (1.0 - _enterStartOpacity) * t;
-          final dx = _direction * widget.slideDistance * (1.0 - t);
-          final sigma = widget.blurSigma * (1.0 - t);
-          return Opacity(
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, innerChild) {
+        final t = widget.curve.transform(_controller.value).clamp(0.0, 1.0);
+        final opacity = _enterStartOpacity + (1.0 - _enterStartOpacity) * t;
+        final dx = _direction * widget.slideDistance * (1.0 - t);
+        final sigma = widget.blurSigma * (1.0 - t);
+        // 仅在侧滑过渡期间裁剪防溢出；静止态释放裁剪，避免裁掉子卡片外扩阴影。
+        return ClipRect(
+          clipBehavior: t >= 1.0 ? Clip.none : Clip.hardEdge,
+          child: Opacity(
             opacity: opacity,
             child: Transform.translate(
               offset: Offset(dx, 0),
@@ -826,10 +828,10 @@ class _AppPageSideBySideState extends State<AppPageSideBySide>
                 child: innerChild!,
               ),
             ),
-          );
-        },
-        child: keyedChild,
-      ),
+          ),
+        );
+      },
+      child: keyedChild,
     );
   }
 }
