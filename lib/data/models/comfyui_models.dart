@@ -138,6 +138,22 @@ class ComfyUiNodeLayout {
   }
 }
 
+/// 工作流节点间的有向数据边（供画布贝塞尔连线绘制与拓扑分析共用）
+@immutable
+class ComfyUiGraphEdge {
+  final String fromNodeId;
+  final int fromOutputIndex;
+  final String toNodeId;
+  final String toInputField;
+
+  const ComfyUiGraphEdge({
+    required this.fromNodeId,
+    required this.fromOutputIndex,
+    required this.toNodeId,
+    required this.toInputField,
+  });
+}
+
 /// 指向工作流中某个节点输入字段的精确坐标（如节点 6 的 `text`）
 @immutable
 class ComfyUiSlotRef {

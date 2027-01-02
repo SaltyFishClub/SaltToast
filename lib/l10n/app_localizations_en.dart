@@ -3623,6 +3623,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get comfyLoraNoneAvailable => 'No LoRAs available on server';
 
   @override
+  String get comfyOpenBlueprintAction => 'Workflow canvas';
+
+  @override
+  String get comfyCanvasFitViewTooltip => 'Fit to view';
+
+  @override
+  String get comfyCanvasExitAction => 'Exit canvas';
+
+  @override
+  String get comfyCanvasSlotPositive => 'Positive';
+
+  @override
+  String get comfyCanvasSlotNegative => 'Negative';
+
+  @override
+  String get comfyCanvasSlotResolution => 'Resolution';
+
+  @override
+  String get comfyCanvasSlotSampler => 'Sampler';
+
+  @override
+  String get comfyCanvasSlotModel => 'Model';
+
+  @override
+  String get comfyCanvasCachedBadge => 'Cached';
+
+  @override
+  String get comfyCanvasRunningBadge => 'Running';
+
+  @override
+  String get comfyCanvasErrorBadge => 'Error';
+
+  @override
+  String get comfyCanvasBindingsTitle => 'Slot bindings';
+
+  @override
+  String get comfyCanvasInputsTitle => 'Node inputs';
+
+  @override
+  String get comfyCanvasResetOverrideTooltip => 'Reset to default';
+
+  @override
   String get comfySchedulerLabel => 'Scheduler';
 
   @override

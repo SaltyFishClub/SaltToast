@@ -77,6 +77,17 @@ extension _StudioViewShortcuts on _StudioViewState {
       }
     }
 
+    // 当处于 ComfyUI 工作流画布模式时：
+    if (_viewModel.comfyUi.isViewingWorkflowCanvas) {
+      if (isEditingTextFocus()) return false;
+      if (event.logicalKey == LogicalKeyboardKey.escape) {
+        if (event is KeyDownEvent) {
+          _viewModel.comfyUi.closeWorkflowCanvas();
+        }
+        return true;
+      }
+    }
+
     // 当处于角色或水印位置编辑模式时：
     if (_viewModel.workbench.isEditingCharacterPositions) {
       if (isEditingTextFocus()) return false;

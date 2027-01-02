@@ -17,6 +17,9 @@ enum CanvasInteractionMode {
 
   /// 自由大画布批注态
   boardAnnotation,
+
+  /// ComfyUI 交互式工作流画布态
+  comfyWorkflow,
 }
 
 /// 主画板互斥交互模式状态机。
@@ -32,6 +35,8 @@ class CanvasModeController extends ChangeNotifier with SafeChangeNotifierMixin {
   bool get isEditingCharacters =>
       _mode == CanvasInteractionMode.characterPosition;
   bool get isBoardAnnotating => _mode == CanvasInteractionMode.boardAnnotation;
+  bool get isViewingComfyWorkflow =>
+      _mode == CanvasInteractionMode.comfyWorkflow;
 
   /// 进入指定交互模式；若原本已在相同模式则返回 `false`。
   bool enter(CanvasInteractionMode next) {

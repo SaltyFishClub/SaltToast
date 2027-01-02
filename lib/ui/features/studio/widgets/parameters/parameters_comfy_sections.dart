@@ -269,6 +269,16 @@ class ParametersComfyConnectionCard extends StatelessWidget {
                       ? null
                       : () => unawaited(comfy.importWorkflowFromPicker()),
                 ),
+                AppActionButton(
+                  label: l10n.comfyOpenBlueprintAction,
+                  icon: Icons.account_tree_outlined,
+                  variant: comfy.isViewingWorkflowCanvas
+                      ? AppActionButtonVariant.primary
+                      : AppActionButtonVariant.outlined,
+                  onPressed: activeWorkflow == null
+                      ? null
+                      : comfy.toggleWorkflowCanvas,
+                ),
               ],
             ),
           ],

@@ -6296,6 +6296,90 @@ abstract class AppLocalizations {
   /// **'服务器未返回可用 LoRA'**
   String get comfyLoraNoneAvailable;
 
+  /// No description provided for @comfyOpenBlueprintAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'工作流画布'**
+  String get comfyOpenBlueprintAction;
+
+  /// No description provided for @comfyCanvasFitViewTooltip.
+  ///
+  /// In zh, this message translates to:
+  /// **'适应视图'**
+  String get comfyCanvasFitViewTooltip;
+
+  /// No description provided for @comfyCanvasExitAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'退出画布'**
+  String get comfyCanvasExitAction;
+
+  /// No description provided for @comfyCanvasSlotPositive.
+  ///
+  /// In zh, this message translates to:
+  /// **'正向词'**
+  String get comfyCanvasSlotPositive;
+
+  /// No description provided for @comfyCanvasSlotNegative.
+  ///
+  /// In zh, this message translates to:
+  /// **'负向词'**
+  String get comfyCanvasSlotNegative;
+
+  /// No description provided for @comfyCanvasSlotResolution.
+  ///
+  /// In zh, this message translates to:
+  /// **'分辨率'**
+  String get comfyCanvasSlotResolution;
+
+  /// No description provided for @comfyCanvasSlotSampler.
+  ///
+  /// In zh, this message translates to:
+  /// **'采样器'**
+  String get comfyCanvasSlotSampler;
+
+  /// No description provided for @comfyCanvasSlotModel.
+  ///
+  /// In zh, this message translates to:
+  /// **'模型'**
+  String get comfyCanvasSlotModel;
+
+  /// No description provided for @comfyCanvasCachedBadge.
+  ///
+  /// In zh, this message translates to:
+  /// **'已缓存'**
+  String get comfyCanvasCachedBadge;
+
+  /// No description provided for @comfyCanvasRunningBadge.
+  ///
+  /// In zh, this message translates to:
+  /// **'运行中'**
+  String get comfyCanvasRunningBadge;
+
+  /// No description provided for @comfyCanvasErrorBadge.
+  ///
+  /// In zh, this message translates to:
+  /// **'报错'**
+  String get comfyCanvasErrorBadge;
+
+  /// No description provided for @comfyCanvasBindingsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'能力槽位绑定'**
+  String get comfyCanvasBindingsTitle;
+
+  /// No description provided for @comfyCanvasInputsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'节点参数'**
+  String get comfyCanvasInputsTitle;
+
+  /// No description provided for @comfyCanvasResetOverrideTooltip.
+  ///
+  /// In zh, this message translates to:
+  /// **'恢复默认'**
+  String get comfyCanvasResetOverrideTooltip;
+
   /// No description provided for @comfySchedulerLabel.
   ///
   /// In zh, this message translates to:

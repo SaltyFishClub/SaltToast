@@ -15,6 +15,7 @@ import 'package:novelai_harness/ui/features/studio/widgets/canvas/canvas_history
 import 'package:novelai_harness/ui/features/studio/widgets/canvas_history_sidebar.dart';
 import 'package:novelai_harness/ui/features/studio/widgets/canvas_overlays.dart';
 import 'package:novelai_harness/ui/features/studio/widgets/character_position_overlay.dart';
+import 'package:novelai_harness/ui/features/studio/widgets/comfyui/comfyui_workflow_canvas.dart';
 import 'package:novelai_harness/ui/features/studio/widgets/freeform_annotation_board.dart';
 import 'package:novelai_harness/ui/features/studio/widgets/image_canvas_actions.dart';
 import 'package:novelai_harness/ui/features/studio/widgets/image_stream_view.dart';
@@ -134,10 +135,12 @@ class _ImageCanvasCardState extends State<ImageCanvasCard>
       widget.viewModel,
       widget.viewModel.layout,
       widget.viewModel.canvas,
+      widget.viewModel.canvasMode,
     ]);
     widget.viewModel.addListener(_onViewModelChanged);
     widget.viewModel.layout.addListener(_onViewModelChanged);
     widget.viewModel.canvas.addListener(_onViewModelChanged);
+    widget.viewModel.canvasMode.addListener(_onViewModelChanged);
   }
 
   @override
@@ -157,13 +160,16 @@ class _ImageCanvasCardState extends State<ImageCanvasCard>
       oldWidget.viewModel.removeListener(_onViewModelChanged);
       oldWidget.viewModel.layout.removeListener(_onViewModelChanged);
       oldWidget.viewModel.canvas.removeListener(_onViewModelChanged);
+      oldWidget.viewModel.canvasMode.removeListener(_onViewModelChanged);
       widget.viewModel.addListener(_onViewModelChanged);
       widget.viewModel.layout.addListener(_onViewModelChanged);
       widget.viewModel.canvas.addListener(_onViewModelChanged);
+      widget.viewModel.canvasMode.addListener(_onViewModelChanged);
       _cardListenable = Listenable.merge([
         widget.viewModel,
         widget.viewModel.layout,
         widget.viewModel.canvas,
+        widget.viewModel.canvasMode,
       ]);
     }
     if (_lastVmHistoryOpen != widget.viewModel.layout.canvasHistoryOpen) {
@@ -181,6 +187,7 @@ class _ImageCanvasCardState extends State<ImageCanvasCard>
     widget.viewModel.removeListener(_onViewModelChanged);
     widget.viewModel.layout.removeListener(_onViewModelChanged);
     widget.viewModel.canvas.removeListener(_onViewModelChanged);
+    widget.viewModel.canvasMode.removeListener(_onViewModelChanged);
     _historyController.removeListener(_onHistoryControllerChanged);
     _historyOpacityCurve.dispose();
     _buttonCurve.dispose();
@@ -199,6 +206,7 @@ class _ImageCanvasCardState extends State<ImageCanvasCard>
         viewModel.workbench.isEditingCharacterPositions ||
         viewModel.canvas.isEditingWatermarkPosition;
     final isAnnotating = viewModel.board.isAnnotatingImage;
+    final isViewingWorkflow = viewModel.comfyUi.isViewingWorkflowCanvas;
     final isInpaintTab =
         !widget.compact &&
         viewModel.layout.activeSidebarTab == StudioSidebarTab.inpaint &&
@@ -212,6 +220,7 @@ class _ImageCanvasCardState extends State<ImageCanvasCard>
           _isHistoryOpen &&
           !isEditingPositions &&
           !isAnnotating &&
+          !isViewingWorkflow &&
           !isInpaintTab,
       showButton:
           !usesInlineTopHistory &&
@@ -219,6 +228,7 @@ class _ImageCanvasCardState extends State<ImageCanvasCard>
           !_isHistoryOpen &&
           !isEditingPositions &&
           !isAnnotating &&
+          !isViewingWorkflow &&
           !isInpaintTab,
     );
   }
@@ -414,7 +424,16 @@ class _ImageCanvasCardState extends State<ImageCanvasCard>
       final bytes = await file.readAsBytes();
       if (bytes.isNotEmpty) {
         if (context.mounted) {
-          await _inspectOrImportImage(bytes, file.name);
+          if (widget.viewModel.comfyUi.isViewingWorkflowCanvas ||
+              (widget.viewModel.isComfyUiMode &&
+                  file.name.toLowerCase().endsWith('.json'))) {
+            await widget.viewModel.comfyUi.importWorkflowBytes(
+              bytes,
+              fileName: file.name,
+            );
+          } else {
+            await _inspectOrImportImage(bytes, file.name);
+          }
         }
         break;
       }
@@ -428,6 +447,7 @@ class _ImageCanvasCardState extends State<ImageCanvasCard>
         viewModel.workbench.isEditingCharacterPositions ||
         viewModel.canvas.isEditingWatermarkPosition;
     final isAnnotating = viewModel.board.isAnnotatingImage;
+    final isViewingWorkflow = viewModel.comfyUi.isViewingWorkflowCanvas;
     final isInpaintTab =
         !widget.compact &&
         viewModel.layout.activeSidebarTab == StudioSidebarTab.inpaint &&
@@ -439,7 +459,8 @@ class _ImageCanvasCardState extends State<ImageCanvasCard>
         gallery.isEmpty &&
         !isGenerating &&
         !isEditingPositions &&
-        !isAnnotating;
+        !isAnnotating &&
+        !isViewingWorkflow;
     final showButton = _computeHistoryStates().showButton;
 
     final mediaPadding = MediaQuery.paddingOf(context);
@@ -512,7 +533,9 @@ class _ImageCanvasCardState extends State<ImageCanvasCard>
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
-                        isAnnotating
+                        isViewingWorkflow
+                            ? ComfyUiWorkflowCanvas(viewModel: viewModel)
+                            : isAnnotating
                             ? FreeformAnnotationBoard(viewModel: viewModel)
                             : (isInpaintTab
                                   ? InpaintRepairCanvas(viewModel: viewModel)
@@ -537,6 +560,7 @@ class _ImageCanvasCardState extends State<ImageCanvasCard>
                           ),
                         if (!isEditingPositions &&
                             !isAnnotating &&
+                            !isViewingWorkflow &&
                             !isInpaintTab)
                           CanvasBottomOverlays(
                             viewModel: viewModel,

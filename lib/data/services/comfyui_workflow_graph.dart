@@ -16,21 +16,6 @@ import 'package:novelai_harness/core/utils/json_read_helpers.dart';
 import 'package:novelai_harness/data/models/comfyui_models.dart';
 import 'package:novelai_harness/data/services/image_metadata_service.dart';
 
-/// 工作流节点间的有向数据边（供画布连线渲染与拓扑分析复用）
-class ComfyUiGraphEdge {
-  final String fromNodeId;
-  final int fromOutputIndex;
-  final String toNodeId;
-  final String toInputField;
-
-  const ComfyUiGraphEdge({
-    required this.fromNodeId,
-    required this.fromOutputIndex,
-    required this.toNodeId,
-    required this.toInputField,
-  });
-}
-
 /// 提交到 `POST /prompt` 前的运行时工作台参数覆写包
 class ComfyUiCompileInput {
   final String positivePrompt;

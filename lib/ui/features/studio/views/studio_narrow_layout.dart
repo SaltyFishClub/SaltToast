@@ -77,6 +77,7 @@ class StudioNarrowLayout extends StatelessWidget {
         viewModel.workbench.isEditingCharacterPositions ||
         viewModel.canvas.isEditingWatermarkPosition;
     final isAnnotating = viewModel.board.isAnnotatingImage;
+    final isViewingWorkflow = viewModel.comfyUi.isViewingWorkflowCanvas;
     final isInpaintOverlay =
         !isLibraryTab &&
         viewModel.layout.activeSidebarTab == StudioSidebarTab.inpaint &&
@@ -93,12 +94,14 @@ class StudioNarrowLayout extends StatelessWidget {
     final lockHorizontalPageSwipe =
         hasAnyFullOverlay ||
         isAnnotating ||
+        isViewingWorkflow ||
         isMobileHistoryOpen ||
         isChatOverlayOpen ||
         (isChatTextSelected && mobilePageIndex == 1) ||
         (isEditingPositions && mobilePageIndex == 0);
     final showStageChrome =
         !isAnnotating &&
+        !isViewingWorkflow &&
         !isEditingPositions &&
         !isMobileHistoryOpen &&
         !isChatOverlayOpen;

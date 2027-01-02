@@ -3408,6 +3408,48 @@ class AppLocalizationsZh extends AppLocalizations {
   String get comfyLoraNoneAvailable => '服务器未返回可用 LoRA';
 
   @override
+  String get comfyOpenBlueprintAction => '工作流画布';
+
+  @override
+  String get comfyCanvasFitViewTooltip => '适应视图';
+
+  @override
+  String get comfyCanvasExitAction => '退出画布';
+
+  @override
+  String get comfyCanvasSlotPositive => '正向词';
+
+  @override
+  String get comfyCanvasSlotNegative => '负向词';
+
+  @override
+  String get comfyCanvasSlotResolution => '分辨率';
+
+  @override
+  String get comfyCanvasSlotSampler => '采样器';
+
+  @override
+  String get comfyCanvasSlotModel => '模型';
+
+  @override
+  String get comfyCanvasCachedBadge => '已缓存';
+
+  @override
+  String get comfyCanvasRunningBadge => '运行中';
+
+  @override
+  String get comfyCanvasErrorBadge => '报错';
+
+  @override
+  String get comfyCanvasBindingsTitle => '能力槽位绑定';
+
+  @override
+  String get comfyCanvasInputsTitle => '节点参数';
+
+  @override
+  String get comfyCanvasResetOverrideTooltip => '恢复默认';
+
+  @override
   String get comfySchedulerLabel => '调度器';
 
   @override

@@ -815,6 +815,7 @@ class _StudioViewState extends State<StudioView> with WidgetsBindingObserver {
     // 判态自然归 false，不会吞掉返回键。
     if (_chatCardKey.currentState?.hasOverlayView ?? false) return true;
     if (_viewModel.board.isAnnotatingImage) return true;
+    if (_viewModel.comfyUi.isViewingWorkflowCanvas) return true;
     if (_viewModel.workbench.isEditingCharacterPositions) return true;
     if (_viewModel.canvas.isEditingWatermarkPosition) return true;
     if (isNarrow &&
@@ -827,7 +828,7 @@ class _StudioViewState extends State<StudioView> with WidgetsBindingObserver {
   }
 
   /// 系统返回键 (Android 物理键/侧滑手势) 单一处理入口：
-  /// 词库覆盖层 → 独立修复页 → 创作页覆盖层 → 对话卡覆盖视图 → 批注/定位编辑模式 → 历史抽屉 → Stage B 回到 Stage A；
+  /// 词库覆盖层 → 独立修复页 → 创作页覆盖层 → 对话卡覆盖视图 → 批注/工作流画布/定位编辑模式 → 历史抽屉 → Stage B 回到 Stage A；
   /// 以上均无命中时不动手，由 [PopScope] 的 canPop 交还系统。
   void _handleSystemBack({required bool isNarrow}) {
     if (_isStudioTourActive) {
@@ -853,6 +854,10 @@ class _StudioViewState extends State<StudioView> with WidgetsBindingObserver {
     if (_chatCardKey.currentState?.dismissOverlayView() ?? false) return;
     if (_viewModel.board.isAnnotatingImage) {
       _viewModel.board.setAnnotatingImage(false);
+      return;
+    }
+    if (_viewModel.comfyUi.isViewingWorkflowCanvas) {
+      _viewModel.comfyUi.closeWorkflowCanvas();
       return;
     }
     if (_viewModel.workbench.isEditingCharacterPositions) {

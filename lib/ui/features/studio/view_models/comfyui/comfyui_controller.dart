@@ -17,6 +17,7 @@ import 'package:novelai_harness/data/services/notification_history_service.dart'
 import 'package:novelai_harness/l10n/app_localizations.dart';
 import 'package:novelai_harness/ui/core/async_request_guard.dart';
 import 'package:novelai_harness/ui/core/safe_change_notifier_mixin.dart';
+import 'package:novelai_harness/ui/features/studio/view_models/canvas/canvas_mode_controller.dart';
 import 'package:novelai_harness/ui/features/studio/view_models/streaming_controllers.dart';
 
 /// ComfyUI 模式领域控制器的宿主最小接口。
@@ -48,16 +49,19 @@ abstract interface class ComfyUiHost {
 
 /// ComfyUI 原生模式独立领域控制器：
 /// 管理原生服务器探活、工作流模板持久化与一键捕获/导入、动态模型组件（Checkpoint / UNET / TE / VAE）
-/// 与 LoRA 组合栈、以及基于 WebSocket `/ws` 的实时进度/预览/真中断出图管线。
+/// 与 LoRA 组合栈、交互式工作流画布状态、以及基于 WebSocket `/ws` 的实时进度/预览/真中断出图管线。
 class ComfyUiController extends ChangeNotifier with SafeChangeNotifierMixin {
   ComfyUiController({
     required this._host,
     required this._repository,
+    this._canvasMode,
     ComfyUiWorkflowStore? workflowStore,
     LocalFilePickerService? filePickerService,
   }) : _workflowStore = workflowStore ?? ComfyUiWorkflowStore(),
        _filePickerService =
-           filePickerService ?? LocalFilePickerService.instance;
+           filePickerService ?? LocalFilePickerService.instance {
+    _canvasMode?.addListener(_onCanvasModeChanged);
+  }
 
   static const Duration _historyPollInterval = Duration(milliseconds: 1500);
   static const Duration _waitTimeout = Duration(minutes: 15);
@@ -65,6 +69,7 @@ class ComfyUiController extends ChangeNotifier with SafeChangeNotifierMixin {
 
   final ComfyUiHost _host;
   final NovelAiRepository _repository;
+  final CanvasModeController? _canvasMode;
   final ComfyUiWorkflowStore _workflowStore;
   final LocalFilePickerService _filePickerService;
   final AsyncRequestGuard _statusGuard = AsyncRequestGuard();
@@ -94,6 +99,10 @@ class ComfyUiController extends ChangeNotifier with SafeChangeNotifierMixin {
   bool _abortRequested = false;
   Completer<void>? _abortCompleter;
 
+  void _onCanvasModeChanged() {
+    if (isAlive) notifyListeners();
+  }
+
   // ------------------------- 只读状态访问 -------------------------
 
   ComfyUiConnectionStatus get connectionStatus => _status;
@@ -106,6 +115,33 @@ class ComfyUiController extends ChangeNotifier with SafeChangeNotifierMixin {
   List<ComfyUiLoraComboPreset> get loraCombos => _storeData.loraCombos;
   bool get isCapturingWorkflow => _isCapturingWorkflow;
   bool get isImportingWorkflow => _isImportingWorkflow;
+
+  /// 当前主画布是否处于交互式工作流画布模式
+  bool get isViewingWorkflowCanvas =>
+      _canvasMode?.isViewingComfyWorkflow ?? false;
+
+  void openWorkflowCanvas() {
+    _canvasMode?.enter(CanvasInteractionMode.comfyWorkflow);
+  }
+
+  void closeWorkflowCanvas() {
+    _canvasMode?.exit(CanvasInteractionMode.comfyWorkflow);
+  }
+
+  void toggleWorkflowCanvas() {
+    if (isViewingWorkflowCanvas) {
+      closeWorkflowCanvas();
+    } else {
+      openWorkflowCanvas();
+    }
+  }
+
+  /// 当前激活工作流的全部有向数据连线（供工作流画布贝塞尔连线绘制）
+  List<ComfyUiGraphEdge> get activeWorkflowEdges {
+    final wf = activeWorkflow;
+    if (wf == null) return const [];
+    return ComfyUiWorkflowGraph.extractEdges(wf.apiGraph);
+  }
 
   /// 当前激活工作流中自动检测到的模型组件槽位（Checkpoint / UNET / TE / VAE）
   List<ComfyUiModelComponentSlot> get activeModelComponents {
@@ -134,13 +170,14 @@ class ComfyUiController extends ChangeNotifier with SafeChangeNotifierMixin {
   Future<void> setScheduler(String value) =>
       _host.updateConfig(_host.config.copyWith(comfyUiScheduler: value));
 
-  /// 配置变化且关闭 ComfyUI 模式时重置连接快照。
+  /// 配置变化且关闭 ComfyUI 模式时重置连接快照并退出工作流画布。
   void resetDisconnectedState() {
     _statusGuard.invalidate();
     _optionsGuard.invalidate();
     _status = ComfyUiConnectionStatus.disconnected;
     _serverInfo = null;
     _clearExecutionHighlights();
+    _canvasMode?.exit(CanvasInteractionMode.comfyWorkflow);
     notifyListeners();
   }
 
@@ -999,6 +1036,7 @@ class ComfyUiController extends ChangeNotifier with SafeChangeNotifierMixin {
   @override
   void dispose() {
     markDisposed();
+    _canvasMode?.removeListener(_onCanvasModeChanged);
     _statusGuard.invalidate();
     _optionsGuard.invalidate();
     _service?.close();

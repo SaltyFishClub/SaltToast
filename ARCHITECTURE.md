@@ -62,7 +62,7 @@ graph TD
 | **Data: 词库 / 分词 / 向量** | `lib/data/services/`<br>`.../tokenizers/` | `TagDictionaryService`<br>`PromptAstEngine`<br>`PromptTokenCounterService`<br>`DanbooruVectorIndexService`<br>`PromptLibraryVectorService` | SQLite + FTS5 离线词库、提示词 AST 与真分词计数、本地量化语义向量（`.nhvec` 与 SQLite Int8）、`EmbeddingService`、`RerankService` 与 `VectorQuantizer` |
 | **Data: 云同步与配置账本** | `lib/data/services/cloud_sync/`<br>`.../config/`, `.../prompt_library/` | `CloudSyncService`<br>`CloudSyncCrypto`<br>`CloudflareWorkerDeployService`<br>`ConfigService`<br>`SessionLogService`<br>`UsageLedgerService` | 全域云同步 v2 两阶段计划/应用、E2EE 加解密与 Cloudflare Worker 一键部署/升级服务；全局配置串行写队列与密钥边界 `SecretStore`；Pi JSONL 会话日志（id/parentId 树形分支：编辑/回溯只移动叶子不删条目，版本按最近消息祖先分组，可从任意消息分叉为新会话，叶子指针与分支检查点随 `.context.json` 持久化）、上下文导出（`SessionExportService`）与 Token 用量账本 |
 | **Data: 工作区沙箱与媒体桥** | `lib/data/services/workspace/`<br>`lib/data/tools/workspace/` | `WorkspacePathGuard`<br>`WorkspaceFileService`<br>`WorkspaceProjectService`<br>`WorkspaceCommandPolicy`<br>`PlatformWorkspaceShellService`<br>`AndroidProotService`<br>`WorkspaceMediaService`<br>`WorkspaceFilesTool` / `WorkspaceExecTool` / `WorkspaceMediaBridgeTool` | 多项目隔离工作区与路径边界校验、命令策略审批与跨平台受控子进程执行、Android PRoot 无 Root Linux 容器桥接、桌面端本机 `ffmpeg` 与 Android PRoot `ffmpeg` 视频抽帧与音频转码桥接 |
-| **Data: 外部集成服务** | `lib/data/services/` | `ComfyUiService`<br>`AnySearchService`<br>`ImageEditService`<br>`RtxUpscaleService`<br>`SkillPackageService` | ComfyUI PromptToolkit Bridge、AnySearch 联网搜索、外部多模态整图重绘、Windows RTX VSR 本地放大与技能包托管 |
+| **Data: 外部集成服务** | `lib/data/services/` | `ComfyUiService`<br>`ComfyUiWorkflowGraph`<br>`ComfyUiWorkflowStore`<br>`AnySearchService`<br>`ImageEditService`<br>`RtxUpscaleService`<br>`SkillPackageService` | ComfyUI 原生 REST + WebSocket 直连与工作流图编译/动态 LoRA 注入、AnySearch 联网搜索、外部多模态整图重绘、Windows RTX VSR 本地放大与技能包托管 |
 | **UI Core: 设计系统与原子件** | `lib/ui/core/theme/`<br>`lib/ui/core/widgets/`<br>`lib/ui/core/locale/` | `AppTheme`, `AppTokens`<br>`AppPillMetrics`, `AppOpacity`<br>`ThemeContextX`, `AppMotion`<br>`AppHaptics`, `AppAccentController`<br>`AppPageStack`, `AppIconLabel`, `AppTooltip` | MD3 动态强调色与表面层级体系、亮暗主题、UI 缩放、帧率与语言控制器；无业务状态的原子组件库、统一过渡动效与二维/捏合手势区域（禁止依赖 `lib/ui/shared/` 与 `lib/ui/features/`） |
 | **UI Shared: 跨特性共享与契约** | `lib/ui/shared/widgets/`<br>`lib/ui/shared/contracts/` | `cloud_sync/`<br>`prompt_organizer_category_selector.dart`<br>`SettingsStudioHost`, `SettingsLauncher` | 跨 `studio` / `settings` / `onboarding` 共享的业务组件与跨特性解耦契约；仅依赖 `lib/ui/core/` 与领域模型，禁止反向依赖 `lib/ui/features/` |
 | **UI Features: 首次引导域** | `lib/ui/features/onboarding/` | `OnboardingView`<br>`OnboardingController` | 全屏分步首次使用引导（外观语言 / 云同步恢复与一键部署 / 绘图引擎 / AI 助手模型），与 `studio`、`settings` 保持特性隔离 |
@@ -284,7 +284,7 @@ classDiagram
 ```
 
 - **解耦机制**：
-  - `CanvasModeController` 位于最底层，维护 `view` / `watermarkPosition` / `characterPosition` / `boardAnnotation` 四态互斥状态机，彻底消除 `canvas` / `board` / `workbench` / `inpaint` 间的互锁调用环。
+  - `CanvasModeController` 位于最底层，维护 `view` / `watermarkPosition` / `characterPosition` / `boardAnnotation` / `comfyWorkflow` 五态互斥状态机，彻底消除 `canvas` / `board` / `workbench` / `inpaint` / `comfyUi` 间的互锁调用环。
   - `SyncChangeBus` 为单向事件总线，配置、词库与会话控制器仅发布脏信号（`config` / `library` / `sessions`），`CloudSyncController` 作为纯下游订阅者消费并在应用远端变更时抑制回声。
   - 工具装配、斜杠指令分发与标签检索分别外置为无状态/轻量协作者：`StudioToolAssembler`、`SlashCommandDispatcher` 与 `TagSearchController`；设置页同理独立收敛为 `SettingsController`。
 - **参数持久化与优雅退出**：
@@ -365,21 +365,22 @@ sequenceDiagram
 
 ### 3.9 外部生态集成与沙箱工作区
 
-#### ComfyUI 模式 (`ComfyUiController` + `ComfyUiService`)
+#### ComfyUI 原生直连模式 (`ComfyUiController` + `ComfyUiService` + `ComfyUiWorkflowGraph` + `ComfyUiWorkflowStore`)
 
 ```mermaid
 graph LR
-    Ctrl["ComfyUiController"] --> Probe["fetchBridgeState (节点注册表探测)"]
-    Probe --> Catalog["fetchOptionCatalog (/object_info 采样器/调度器)"]
-    Ctrl --> Push["推送参数至 PromptPanel / ResolutionMasterPT / ParamsPanelPT"]
-    Ctrl --> Queue["POST /pt/ai/queue (前端排队)"]
-    Queue --> Poll["轮询 /pt/ai/image/latest (基线时间戳过滤)"]
-    Poll --> Fetch["/pt/ai/image/raw 拉全分辨率字节"]
+    Capture["一键捕获 /history 或导入 PNG/JSON"] --> Store["ComfyUiWorkflowStore (comfyui_workflows.json)"]
+    Store --> Ctrl["ComfyUiController"]
+    Ctrl --> Probe["GET /system_stats & /object_info (模型/TE/VAE/采样器/LoRA)"]
+    Ctrl --> Compile["ComfyUiWorkflowGraph.compileForExecution (参数覆写 + 动态 LoRA 链注入)"]
+    Compile --> Submit["POST /prompt + WS /ws (步数 / 预览帧 / 节点高亮 / 真中断)"]
+    Submit --> Fetch["GET /history/{prompt_id} + GET /view (Batch 全分辨率)"]
     Fetch --> Record["NovelAiRepository 统一落图管线"]
 ```
 
-- 采样器与调度器选项实时拉取自 ComfyUI `/object_info/ParamsPanelPT`（兼容回退 `/object_info/KSampler`），首项「跟随工作流」表示不下发对应字段。
-- **旁路不变量**：ComfyUI 模式下质量词/UC 预设拼接与官方 Token 计数全部旁路，Anlas 恒为 0；成品复用统一原图缓存、命名模板与导出水印管道。
+- **零插件直连与动态适配**：彻底移除旧版 PromptToolkit Bridge 依赖，直接通过 ComfyUI 原生 REST 与 WebSocket 通信；支持一键捕获最近运行或拖入 PNG/API JSON 生成模板，自动按图拓扑识别槽位并按加载器节点动态渲染 Checkpoint / UNET / Text Encoder / VAE 选择器，提交前以原生 `LoraLoader` / `LoraLoaderModelOnly` 动态注入多条 LoRA 组合。
+- **交互式工作流画布 (`ComfyUiWorkflowCanvas`)**：经 `CanvasInteractionMode.comfyWorkflow` 挂载独立画布视图，按 `extra_pnginfo.workflow` 原始坐标（或自动拓扑排布）渲染节点与贝塞尔连线，支持点选槽位绑定、原地调参与 WebSocket 节点执行/缓存/报错实时高亮。
+- **旁路不变量**：ComfyUI 模式下多角色定位隐藏，质量词/UC 预设拼接与官方 Token 计数全部旁路，Anlas 恒为 0；成品复用统一原图缓存、命名模板与导出水印管道。演进路线见 [COMFYUI_NATIVE_PLAN.md](./COMFYUI_NATIVE_PLAN.md)。
 
 #### 网络搜索与正文提取 (`AnySearchService` + `anysearch_tools.dart`)
 

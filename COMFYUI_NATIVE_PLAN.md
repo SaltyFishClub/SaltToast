@@ -73,16 +73,17 @@ graph LR
   - 同步更新引导页 (`OnboardingController` / `OnboardingDrawingStep` / `OnboardingView`)、设置页 (`DrawingSettingsTab`)、中英文 ARB 文案并执行 `flutter gen-l10n`
 - [x] **测试与门禁**：更新 `test/comfyui_mode_ui_test.dart`，跑通 `dart run tool/gates.dart analyze`（19/19 全绿）与相关测试，提交并推送
 
-### Phase 1C — 交互式工作流画布（Workflow Blueprint Canvas）
-- [ ] **主画布互斥模式**：在 `CanvasInteractionMode` 新增 `comfyWorkflow`，与普通看图 / 批注大画布 / 水印 / 角色定位互斥，不污染 `canvas_board.json`
-- [ ] **工作流节点与连线渲染**：
-  - 复用 `BoardDotGridPainter` 与平滑缩放/平移视口，按原始 `extra_pnginfo.workflow` 坐标（或自动分层布局）渲染全部可执行节点卡片与彩色类型贝塞尔连线
-  - 节点卡片展示节点标题、`class_type`、自动/手动绑定的能力槽位徽标（正向词 / 负向词 / 分辨率 / 采样器 / 模型组件）与关键参数预览
-- [ ] **交互能力**：
-  - 点击节点弹出轻量检视面板：一键指定/切换为「正向提示词 / 负向提示词 / 分辨率 / 采样器」槽位（覆盖自动识别结果），并支持直接修改节点标量参数值（按 `/object_info` 类型渲染）
-  - **WebSocket 实时执行高亮**：生图期间按节点 ID 实时高亮正在执行的节点（含步数进度条）、命中缓存的节点（绿色标记）与出错节点（红色边框与报错提示）
-  - 工具栏提供：同步最近工作流、适应视图（Fit to View）、退出工作流画布
-- [ ] **测试与门禁**：全量门禁 19/19 全绿 + 测试通过，更新 `ARCHITECTURE.md` 与本文档进度，提交并推送
+### Phase 1C — 交互式工作流画布（Workflow Blueprint Canvas） ✅
+- [x] **主画布互斥模式**：在 `CanvasInteractionMode` 新增 `comfyWorkflow`，与普通看图 / 批注大画布 / 水印 / 角色定位互斥，不污染 `canvas_board.json`（含桌面 Esc、Android 返回键与移动端横滑手势锁定）
+- [x] **工作流节点与连线渲染** (`lib/ui/features/studio/widgets/comfyui/comfyui_workflow_canvas.dart`)：
+  - 复用 `BoardDotGridPainter` 与平滑缩放/平移视口，按原始 `extra_pnginfo.workflow` 坐标（或自动分层布局）渲染全部可执行节点卡片与贝塞尔连线
+  - 节点卡片展示节点标题、`#id`、自动/手动绑定的能力槽位徽标（正向词 / 负向词 / 分辨率 / 采样器 / 模型）与关键参数预览
+- [x] **交互能力** (`lib/ui/features/studio/widgets/comfyui/comfyui_workflow_node_inspector.dart`)：
+  - 点击节点弹出轻量检视面板：一键指定/切换为「正向词 / 负向词 / 分辨率 / 采样器」槽位（覆盖自动识别结果），并支持直接修改节点标量参数值（下拉 / 开关 / 文本与数值，支持恢复默认）
+  - 支持直接拖拽 PNG / API JSON 到工作流画布导入模板
+  - **WebSocket 实时执行高亮**：生图期间按节点 ID 实时高亮正在执行的节点（含步数进度条）、命中缓存的节点（绿色标记）与出错节点（红色边框与报错条）
+  - 顶部悬浮工具栏提供：同步最近工作流、适应视图（Fit to View）、退出工作流画布
+- [x] **测试与门禁**：全量 19 项静态门禁全绿 + 测试通过，同步更新 `ARCHITECTURE.md` 与本文档进度，提交并推送
 
 ---
 
