@@ -23,7 +23,7 @@ graph TD
         Providers["LlmProviderFactory (OpenAI Chat / Responses / Anthropic / Gemini Interactions)"]
         Tools["Agent Tools & CodeMode (按需展开 Schema + 管道编排)"]
         Skills["Skills System (SKILL.md 渐进式披露)"]
-        MCP["MCP 子系统 (Streamable HTTP / Stdio)"]
+        MCP["MCP 子系统 (HTTP/Stdio 客户端 + 本地 MCP 服务端)"]
         VisionCodec["vision_image_codec (compressVisionImage / 最长边 1024 JPEG 85)"]
     end
 
@@ -34,7 +34,7 @@ graph TD
         TagDict["TagDictionaryService (SQLite + FTS5 离线词库 + 分词器)"]
         Vector["语义检索与 Rerank (Danbooru .nhvec / 词库 Int8 SQLite / RRF)"]
         CloudSync["CloudSyncService & CloudSyncCrypto (Cloudflare Workers + D1 v2 / E2EE)"]
-        External["外部集成 (ComfyUI Bridge / AnySearch / AI 整图编辑 / Windows RTX VSR)"]
+        External["外部集成与工作区 (ComfyUI / AnySearch / AI 整图编辑 / RTX VSR / 沙箱工作区与 Android PRoot)"]
         Storage["ConfigService / SessionLogService / UsageLedgerService"]
     end
 
@@ -50,25 +50,25 @@ graph TD
 
 | 层级 / 子域 | 目录 / 入口 | 核心入口类或文件 | 职责与边界 |
 | :--- | :--- | :--- | :--- |
-| **应用入口与原生桥** | `lib/main.dart`<br>`windows/runner/`<br>`android/` | `main.dart`<br>`rtx_upscale.cpp`<br>`MainActivity` | 跨平台初始化、桌面窗口托管与根主题装配；Windows 原生 RTX VSR 独立进程；Android MediaStore / SAF / 剪贴板平台通道 |
-| **静态资产与本地化** | `assets/`<br>`assets/cloudflare_worker/`<br>`lib/l10n/` | `danbooru.tsv.gz`<br>`assets/tokenizers/`<br>`assets/cloudflare_worker/`<br>`AppLocalizations` | Gzip 压缩离线 Danbooru 词表、T5 SentencePiece 与 Qwen3.5 BPE 词表、内置 Cloudflare Worker 同步打包资产、多语言 ARB 资源 |
+| **应用入口与原生桥** | `lib/main.dart`<br>`windows/runner/`<br>`android/` | `main.dart`<br>`rtx_upscale.cpp`<br>`MainActivity`<br>`ProotSandboxManager`<br>`WorkspaceDocumentsProvider` | 跨平台初始化、桌面窗口托管、根主题装配与内置开源许可登记；Windows 原生 RTX VSR 独立进程；Android MediaStore / SAF / 剪贴板平台通道、PRoot 无 Root Linux 沙箱与系统文件提供器 |
+| **静态资产与本地化** | `assets/`<br>`assets/cloudflare_worker/`<br>`lib/l10n/` | `danbooru.tsv.gz`<br>`assets/tokenizers/`<br>`assets/cloudflare_worker/`<br>`assets/licenses/GPL-2.0.txt`<br>`AppLocalizations` | Gzip 压缩离线 Danbooru 词表、T5 SentencePiece 与 Qwen 3.5 BPE 词表、内置 Cloudflare Worker 同步打包资产、PRoot GPL-2.0 许可正文与中英 ARB 本地化资源 |
 | **云同步后端** | `cloudflare/prompt-library-sync/` | `src/worker.js`<br>`src/sync_push_plan.js`<br>`src/sync_v1_handlers.js`<br>`src/sync_v2_pull.js`<br>`src/sync_v2_push.js`<br>`src/blobs.js` | Cloudflare Workers + D1 SQLite 后端；提供 v2 批量拉推、revision 短路与 SHA-256 分块 Blob 去重存储（兼容 v1） |
-| **Core: Agent 运行时与网络** | `lib/core/harness/`<br>`lib/core/network/` | `AgentHarness`<br>`HarnessToolExecutor`<br>`HarnessInputQueue`<br>`HarnessRetryPolicy`<br>`HttpProxyResolver` | 纯 Dart 事件流驱动调度器与 HTTP 代理探测解析（`http_proxy_resolver.dart`）；包含单飞后台压缩（`agent_compaction.dart`）、上下文记忆（`ContextMemory`）、中段缓存锚点（`HarnessMidConversationAnchor`）与会话落盘抽象 |
-| **Core: 多协议 LLM** | `lib/core/harness/providers/` | `LlmProviderFactory`<br>`OpenAiCompatibleProvider`<br>`GoogleInteractionsProvider` | 统一装配 OpenAI Chat、OpenAI Responses、Anthropic Messages 与 Google Gemini Interactions 四协议；含 `ProviderHttpTransport`、跨模型清洗 `message_transformer.dart`、溢出检测 `context_overflow.dart`、`PromptToolCodec` 与 `EndpointCapabilityCache` |
-| **Core: 工具 / 技能 / 预设** | `lib/core/harness/tools/`<br>`.../skills/`, `.../presets/` | `ToolRegistry`<br>`SkillRegistry`<br>`AgentPreset` | 20+ 内置绘图/修复/批注/词库/搜索/CodeMode 编排工具、`compressVisionImage`（`VisionImagePayload`）、标准技能包注册与预设权限白名单 |
-| **Core: MCP 扩展** | `lib/core/harness/mcp/` | `McpManager`<br>`HttpMcpClient`<br>`StdioMcpClient`<br>`LocalMcpServer` | 跨平台 Streamable HTTP/SSE 与桌面端 Stdio MCP 客户端、本地回环 MCP 服务端（`local_mcp_server.dart`）、多服务连接生命周期及 `McpAgentTool` 适配 |
+| **Core: Agent 运行时与网络** | `lib/core/harness/`<br>`lib/core/network/` | `AgentHarness`<br>`HarnessToolExecutor`<br>`HarnessInputQueue`<br>`HarnessRetryPolicy`<br>`ContextExportFormatter`<br>`HttpProxyResolver` | 纯 Dart 事件流驱动调度器与 HTTP 代理探测解析（`http_proxy_resolver.dart`）；包含单飞后台压缩（`agent_compaction.dart`）、上下文记忆（`ContextMemory`）、回显标记清洗（`reply_marker.dart`）、上下文导出格式化、中段缓存锚点（`HarnessMidConversationAnchor`）与会话落盘抽象 |
+| **Core: 多协议 LLM** | `lib/core/harness/providers/` | `LlmProviderFactory`<br>`OpenAiCompatibleProvider`<br>`GoogleInteractionsProvider`<br>`PromptCachePolicy` | 统一装配 OpenAI Chat、OpenAI Responses、Anthropic Messages 与 Google Gemini Interactions 四协议；含 `ProviderHttpTransport`、跨模型清洗 `message_transformer.dart`、溢出检测 `context_overflow.dart`、缓存策略与击穿诊断（`cache_stats.dart`）、`PromptToolCodec` 与 `EndpointCapabilityCache` |
+| **Core: 工具 / 技能 / 预设** | `lib/core/harness/tools/`<br>`.../skills/`, `.../presets/` | `ToolRegistry`<br>`SkillRegistry`<br>`AgentPreset` | 20+ 内置绘图/修复/批注/词库/搜索/工作区/CodeMode 编排工具、`compressVisionImage`（`VisionImagePayload`）、标准技能包注册与预设权限白名单 |
+| **Core: MCP 扩展** | `lib/core/harness/mcp/` | `McpManager`<br>`HttpMcpClient`<br>`StdioMcpClient`<br>`LocalMcpServer` | 跨平台 Streamable HTTP/SSE 与桌面端 Stdio MCP 客户端、仅绑定 `127.0.0.1` 的本地 Streamable HTTP MCP 服务端、多服务连接生命周期及 `McpAgentTool` 适配 |
 | **Data: 领域模型与仓储** | `lib/data/models/`<br>`lib/data/repositories/` | `AppConfig`<br>`NaiGenerationParams`<br>`harness_ui_models.dart`<br>`NovelAiRepository`<br>`BoardLayoutStore` | 强类型不可变领域模型与 UI 安全消费的 Harness 纯数据出口；图片历史索引、原图 LRU 缓存、缩略图与生成/修复/超分仓储管线；大画布布局独立持久化 |
 | **Data: 生图 / 修复 / 导出** | `lib/data/services/` | `NovelAiService`<br>`AnlasCalculator`<br>`InpaintService`<br>`WatermarkService`<br>`ImageFileStore` | 官方 HTTP 通信与全局并发锁、计费单一事实源、精准参考与 Vibe 预处理、潜空间修复合成、导出管道、命名宏与无覆盖落盘、Android 存储探测与 MediaStore |
 | **Data: 词库 / 分词 / 向量** | `lib/data/services/`<br>`.../tokenizers/` | `TagDictionaryService`<br>`PromptAstEngine`<br>`PromptTokenCounterService`<br>`DanbooruVectorIndexService`<br>`PromptLibraryVectorService` | SQLite + FTS5 离线词库、提示词 AST 与真分词计数、本地量化语义向量（`.nhvec` 与 SQLite Int8）、`EmbeddingService`、`RerankService` 与 `VectorQuantizer` |
-| **Data: 云同步与配置账本** | `lib/data/services/cloud_sync/`<br>`.../config/`, `.../prompt_library/` | `CloudSyncService`<br>`CloudSyncCrypto`<br>`CloudflareWorkerDeployService`<br>`ConfigService`<br>`SessionLogService`<br>`UsageLedgerService` | 全域云同步 v2 两阶段计划/应用、E2EE 加解密与 Cloudflare Worker 一键部署/升级服务；全局配置串行写队列与密钥边界 `SecretStore`；Pi JSONL 会话日志（id/parentId 树形分支：编辑/回溯只移动叶子不删条目，版本按最近消息祖先分组，可从任意消息分叉为新会话，叶子指针与分支检查点随 `.context.json` 持久化）与 Token 用量账本 |
-| **Data: 工作区沙箱与媒体桥** | `lib/data/services/workspace/`<br>`lib/data/tools/workspace/` | `WorkspaceSandboxService`<br>`WorkspaceMediaService`<br>`WorkspaceFilesTool`<br>`WorkspaceExecTool` | 工作区路径边界校验与跨平台文件/命令执行、桌面端 ffmpeg 与 Android 原生通道视频抽帧与音频转码桥接 |
-| **Data: 外部集成服务** | `lib/data/services/` | `ComfyUiService`<br>`AnySearchService`<br>`ImageEditService`<br>`RtxUpscaleService` | ComfyUI PromptToolkit Bridge、AnySearch 联网搜索、外部多模态整图重绘、Windows RTX VSR 本地放大与技能包托管 `SkillPackageService` |
-| **UI Core: 设计系统与原子件** | `lib/ui/core/theme/`<br>`lib/ui/core/widgets/`<br>`lib/ui/core/locale/` | `AppTheme`, `AppTokens`<br>`AppOpacity`, `ThemeContextX`<br>`AppMotion`, `AppHaptics`<br>`AppAccentController`<br>`AppPageStack`, `AppIconLabel`, `AppTooltip` | MD3 动态强调色、亮暗主题、UI 缩放、帧率与语言控制器；无业务状态的原子组件库、统一过渡动效与二维/捏合手势区域（禁止依赖 `lib/ui/shared/` 与 `lib/ui/features/`） |
+| **Data: 云同步与配置账本** | `lib/data/services/cloud_sync/`<br>`.../config/`, `.../prompt_library/` | `CloudSyncService`<br>`CloudSyncCrypto`<br>`CloudflareWorkerDeployService`<br>`ConfigService`<br>`SessionLogService`<br>`UsageLedgerService` | 全域云同步 v2 两阶段计划/应用、E2EE 加解密与 Cloudflare Worker 一键部署/升级服务；全局配置串行写队列与密钥边界 `SecretStore`；Pi JSONL 会话日志（id/parentId 树形分支：编辑/回溯只移动叶子不删条目，版本按最近消息祖先分组，可从任意消息分叉为新会话，叶子指针与分支检查点随 `.context.json` 持久化）、上下文导出（`SessionExportService`）与 Token 用量账本 |
+| **Data: 工作区沙箱与媒体桥** | `lib/data/services/workspace/`<br>`lib/data/tools/workspace/` | `WorkspacePathGuard`<br>`WorkspaceFileService`<br>`WorkspaceProjectService`<br>`WorkspaceCommandPolicy`<br>`PlatformWorkspaceShellService`<br>`AndroidProotService`<br>`WorkspaceMediaService`<br>`WorkspaceFilesTool` / `WorkspaceExecTool` / `WorkspaceMediaBridgeTool` | 多项目隔离工作区与路径边界校验、命令策略审批与跨平台受控子进程执行、Android PRoot 无 Root Linux 容器桥接、桌面端本机 `ffmpeg` 与 Android PRoot `ffmpeg` 视频抽帧与音频转码桥接 |
+| **Data: 外部集成服务** | `lib/data/services/` | `ComfyUiService`<br>`AnySearchService`<br>`ImageEditService`<br>`RtxUpscaleService`<br>`SkillPackageService` | ComfyUI PromptToolkit Bridge、AnySearch 联网搜索、外部多模态整图重绘、Windows RTX VSR 本地放大与技能包托管 |
+| **UI Core: 设计系统与原子件** | `lib/ui/core/theme/`<br>`lib/ui/core/widgets/`<br>`lib/ui/core/locale/` | `AppTheme`, `AppTokens`<br>`AppPillMetrics`, `AppOpacity`<br>`ThemeContextX`, `AppMotion`<br>`AppHaptics`, `AppAccentController`<br>`AppPageStack`, `AppIconLabel`, `AppTooltip` | MD3 动态强调色与表面层级体系、亮暗主题、UI 缩放、帧率与语言控制器；无业务状态的原子组件库、统一过渡动效与二维/捏合手势区域（禁止依赖 `lib/ui/shared/` 与 `lib/ui/features/`） |
 | **UI Shared: 跨特性共享与契约** | `lib/ui/shared/widgets/`<br>`lib/ui/shared/contracts/` | `cloud_sync/`<br>`prompt_organizer_category_selector.dart`<br>`SettingsStudioHost`, `SettingsLauncher` | 跨 `studio` / `settings` / `onboarding` 共享的业务组件与跨特性解耦契约；仅依赖 `lib/ui/core/` 与领域模型，禁止反向依赖 `lib/ui/features/` |
 | **UI Features: 首次引导域** | `lib/ui/features/onboarding/` | `OnboardingView`<br>`OnboardingController` | 全屏分步首次使用引导（外观语言 / 云同步恢复与一键部署 / 绘图引擎 / AI 助手模型），与 `studio`、`settings` 保持特性隔离 |
 | **UI Features: 设置域** | `lib/ui/features/settings/` | `SettingsDialog`<br>`SettingsController` | 十栏全局设置整页壳（绘图 / 词库与搜索 / 模型 / 助手 / 工作区 / 扩展 / 外观 / 账单 / 云同步 / 关于，索引 0–9，其中工作区 `WorkspaceSettingsTab` 位于索引 4）+ 草稿隔离与悬浮保存坞；业务服务调用统一收口于 `SettingsController` |
 | **UI Features: 工作台域** | `lib/ui/features/studio/`<br>`.../widgets/tour/` | `StudioView`<br>`StudioNarrowLayout`<br>`StudioViewModel`<br>`StudioTourOverlay` | 宽屏三栏与窄屏双舞台壳层、10 个独立 Scoped 领域控制器、底层总线、交互式新手引导覆盖层（`widgets/tour/`）与全部画布/修复/大画布/词库/对话视图组件 |
-| **UI Developer: 开发者画板** | `lib/ui/developer/` | `DeveloperShowcaseBoardPage`<br>`DevStory`<br>`generated_story_registry.g.dart` | 顶层只读组件与动效画板宿主，通过 `stories/` 下的 `@DevStory` 注解与 `tool/gen_dev_stories.dart` 自动注册真实生产组件（禁止导入 `view_models/`、`data/services/`、`data/repositories/` 与 `dart:io`） |
+| **UI Developer: 开发者画板** | `lib/ui/developer/` | `DeveloperShowcaseBoardPage`<br>`DesignTokenInspectorPage`<br>`DevStory`<br>`generated_story_registry.g.dart` | 顶层只读组件动效画板与设计令牌巡检器宿主，通过 `stories/` 下的 `@DevStory` 注解与 `tool/gen_dev_stories.dart` 自动注册真实生产组件（禁止导入 `view_models/`、`data/services/`、`data/repositories/` 与 `dart:io`） |
 
 ---
 
@@ -89,7 +89,7 @@ sequenceDiagram
 
     User->>VM: 发送消息 / 运行中追加 steering 或 followUp
     VM->>Harness: send(prompt, images)
-    loop Harness 循环 (最多 maxTurns 轮)
+    loop Harness 循环 (默认无上限，或受预设/配置 maxTurns 约束)
         Harness->>Compaction: 估算上下文用量 (锚点 + 增量)
         opt 超过安全窗口 70%
             Harness->>Compaction: 启动单飞后台快照压缩 (不阻塞主请求)
@@ -114,7 +114,7 @@ sequenceDiagram
 ```
 
 - **多协议统一工厂 (`LlmProviderFactory`)**：
-  - 主模型与独立压缩模型均统一经 `LlmProviderFactory.create()` 装配，原生支持 **OpenAI Chat Completions**、**OpenAI Responses (`/v1/responses`)**、**Anthropic Messages (`/v1/messages`)** 与 **Google Gemini Interactions (`/interactions`)** 四类协议，共享 `ProviderHttpTransport` 传输与 `EndpointCapabilityCache`（按端点 + 模型实例隔离能力降级缓存）。
+  - 主模型与独立压缩模型均统一经 `LlmProviderFactory.create()` 装配，原生支持 **OpenAI Chat Completions**、**OpenAI Responses (`/v1/responses`)**、**Anthropic Messages (`/v1/messages`)** 与 **Google Gemini Interactions (`/interactions`)** 四类协议，共享 `ProviderHttpTransport` 传输、`PromptCachePolicy` 缓存策略与 `EndpointCapabilityCache`（按端点 + 模型实例隔离能力降级缓存）。
   - `message_transformer.dart` 在请求前执行统一跨模型清洗：剥离异源模型的推理元数据与思考签名、在纯文本模型下将视觉附件降级为固定占位符、修复中断产生的孤儿 `tool_call`，并在 Anthropic 协议下将报错工具结果中的图片安全迁移至后续 `user` 消息。
   - `HarnessMidConversationAnchor` 追踪 Interactions API 的中段系统提示与工具集合增量变更，避免破坏前缀缓存。
 - **工具执行、协议兼容与输入队列**：
@@ -123,30 +123,33 @@ sequenceDiagram
   - `tool_call_ids.dart` 在请求侧规范化空/非法/重复工具 ID 并按顺序配对结果，确保严格上游的 ID 唯一性而不篡改磁盘历史。
   - 供应商级 `promptToolUse` 开关启用 `PromptToolCodec`，以 Hermes 风格 `<tool_call>` / `<tool_response>` 在纯聊天渠道承载白名单工具调用，不发送原生 `tools` 字段；解析仅作用于正文独立块，完整流结束后整组校验提交。
   - `HarnessInputQueue` 支持运行中插入 **steering（中途纠偏）** 与 **followUp（顺延追问）** 队列。
-- **上下文压缩、溢出恢复与会话记忆**：
+- **上下文压缩、溢出恢复、会话记忆与导出**：
   - 安全窗口 = 模型窗口 − 预留（预留最多占窗口 1/4）；默认 70% 触发单飞后台快照压缩，临近上限才同步等待，超窗明确报错。切点不拆散工具调用与结果；小窗口压缩模型采用分批迭代摘要，压缩用量独立计入实际压缩模型账单。
   - `context_overflow.dart` 识别多供应商显式溢出报错与 0 输出静默截断，由 `HarnessRetryPolicy` 触发强制压缩重试（不消耗常规瞬态重试次数）。
-  - `ContextMemory`（`context_memory` 工具）与 `AgentMessage.replyNumber`（`[回复 #N]`）支持会话笔记、按编号释放旧回复与原文回读；原始消息在 UI 与 Pi JSONL 中完整保留，上下文检查点伴随 `.jsonl.context.json` 原子写入并校验消息 ID 前缀。
+  - `ContextMemory`（`context_memory` 工具）结合消息元数据 `AgentMessage.replyNumber` 支持会话笔记、按编号释放旧回复、原文回读与历史会话引用（`ReferencedSessionRecord`）；请求侧不再向助手正文硬插 `[回复 #N]` 前缀（`reply_marker.dart` 仅用于剥离偶发回显），原始消息在 UI 与 Pi JSONL 中完整保留，上下文检查点伴随 `.jsonl.context.json` 原子写入并校验消息 ID 前缀；支持经 `ContextExportFormatter` / `SessionExportService` 导出上下文文件与打包附件 ZIP。
 - **视觉图片生命周期与 Prompt Cache**：
   - `compressVisionImage`（`vision_image_codec.dart`，返回 `VisionImagePayload`）统一将视觉图片等比缩放至最长边 ≤ 1024px（`kVisionImageMaxSide = 1024`）并合成白底重编码为 JPEG（`kVisionImageJpegQuality = 85`，原图未超分辨率且更小时直接透传）；需要微观细节时可显式以 `full_resolution: true` 请求原图。画板审查工具经 `NovelAiRepository.loadHistoryImageBytes` 按需懒加载原图，绝不误用缩略图或带水印导出图。
   - 图片发送受三级策略约束：默认 `imageEpoch` **单次展示**（跨轮折叠为固定占位符）；可选滑动保留窗口 `agentRetainedHistoryImages`（超滞后高水位批量折叠最旧图片）；单次 `send()` 内的活跃工具图窗口上限 `maxActiveToolImagesPerSend`（默认 4，防止连续看图撑爆请求体）；显式开启 `agentPersistentImages` 时保留全量历史图。
   - Prompt Cache 策略、前缀稳定性与用量口径详见 [LLM_CACHING.md](./LLM_CACHING.md)。
 - **标准技能包与渐进式披露 (`SkillPackageService` + `load_skill`)**：
-  - 支持导入文件夹、`.zip` / `.skill` 或单文件 `SKILL.md`；预览态不落盘，确认后复制到应用托管目录 `skill_packages/pkg_<key>/` 脱离原路径运行，二进制资源不进入 SharedPreferences。
+  - 支持导入文件夹、`.zip` / `.skill` 或单文件 `SKILL.md` 并支持分类与批量管理；预览态不落盘，确认后复制到应用托管目录 `skill_packages/pkg_<key>/` 脱离原路径运行，二进制资源不进入 SharedPreferences。
   - 解压与读取强制校验包体上限、路径穿越、符号链接与托管目录边界；`load_skill` 默认仅返回指令与首屏资源清单，按需分页读取文本或视觉图片；脚本只读不执行，且严格受当前预设白名单约束。
 
 ---
 
 ### 3.2 MCP 协议扩展子系统 (`lib/core/harness/mcp/`)
 
-应用通过标准 Model Context Protocol 接入外部工具生态，由 `McpManager` 统一管理连接、工具发现与热重载：
+应用通过标准 Model Context Protocol 双向接入外部工具与 Agent 生态：
 
-- **双传输实现 (`mcp_client.dart`)**：
+- **双传输客户端 (`McpManager` + `mcp_client.dart`)**：
   - `HttpMcpClient`：跨平台 Streamable HTTP / SSE 客户端，支持自定义请求头与 `Mcp-Session-Id` 会话维持。
   - `StdioMcpClient`：桌面端（Windows / macOS / Linux）本地命令行子进程客户端，基于换行分隔 JSON-RPC 2.0 通信，移动端明确拒绝并引导使用 HTTP MCP。
 - **CodeMode 二级表面隔离 (`McpAgentTool`)**：
-  - 所有发现的 MCP 工具自动以 `<serverSlug>_<toolName>` 命名去重，强制标记 `preferCompactSurface: true` 收纳进 CodeMode 二级索引，由模型按需通过 `describe_tools` 展开 Schema 并执行，避免大量外部工具定义挤占常驻系统提示词。
+  - 所有发现的外部 MCP 工具自动以 `<serverSlug>_<toolName>` 命名去重，强制标记 `preferCompactSurface: true` 收纳进 CodeMode 二级索引，由模型按需通过 `describe_tools` 展开 Schema 并执行，避免大量外部工具定义挤占常驻系统提示词。
   - MCP 返回的图像内容在多模态模型下自动流经 `compressVisionImage` 压缩并纳入 `imageEpoch` 生命周期。
+- **内置本地 MCP 服务端 (`LocalMcpServer`)**：
+  - 遵循 MCP Streamable HTTP 规范（`2025-03-26`，兼容 `2024-11-05`），提供 `POST /mcp`（`initialize` / `ping` / `tools/list` / `tools/call`）与 `DELETE /mcp`（注销会话），供外部 Agent（如 Claude Code / Cursor / Antigravity）在应用运行时调用工作台参数、生图、批注、词库与技能能力。
+  - 安全边界：仅监听环回地址 `127.0.0.1`、强制 Host/Origin 环回校验（防 DNS Rebinding 与跨站调用）、常量时间 Bearer Token 鉴权、2 MiB 请求体上限、按白名单暴露工具，并通过串行工具队列与 `notifications/cancelled` 取消信号保护应用状态。
 
 ---
 
@@ -360,7 +363,7 @@ sequenceDiagram
 
 ---
 
-### 3.9 外部生态集成：ComfyUI Bridge 与 AnySearch
+### 3.9 外部生态集成与沙箱工作区
 
 #### ComfyUI 模式 (`ComfyUiController` + `ComfyUiService`)
 
@@ -380,9 +383,15 @@ graph LR
 
 #### 网络搜索与正文提取 (`AnySearchService` + `anysearch_tools.dart`)
 
-- 提供 `web_search`（支持 1–5 条并行查询）、`get_search_domains` 与 `web_extract` 三件套工具，纳入 `PresetToolKeys`。
+- 对外注册统一工具 `web_research`（`WebResearchTool`，纳入 `PresetToolKeys`），通过 `action` 分发 `search`（支持 1–5 条并行查询）、`domains` 与 `extract` 能力。
 - 支持 Bearer Key 与匿名双模式，密钥通过同步 getter 实时读取；统一解析 `{code, message, data}` 信封，匿名自动注册新 Key 仅透传展示，绝不自动落盘。
-- 17 个垂直领域搜索须先经 `get_search_domains` 获取路由键与参数；`web_extract` 超长正文截断并在首行附加「不可信内容」提示以防范页面提示词注入。
+- 17 个垂直领域搜索须先经 `action: domains` 获取路由键与参数；`action: extract` 对超长正文截断并在首行附加「不可信内容」提示以防范页面提示词注入。
+
+#### 沙箱工作区与 Android PRoot 微型 Linux (`lib/data/services/workspace/` + `android/`)
+
+- **多项目路径隔离与命令策略**：`WorkspaceProjectService` 管理独立项目目录，`WorkspacePathGuard` 强制校验符号链接与根目录越界；`WorkspaceCommandPolicy` 在命令执行前进行白名单/风险分级审批，桌面端由 `PlatformWorkspaceShellService` + `ManagedSubprocessRunner` 受控执行并支持取消回收。
+- **Android 无 Root Linux 沙箱**：`AndroidProotService` 通过原生通道 `novelai_harness/proot_workspace` 调度 `ProotSandboxManager.kt` 与 `ProotRootfsSwapper.kt`，以独立子进程（`ProcessBuilder`）运行随 APK 打包的 PRoot 可执行文件（`libproot_{exec,loader}.so`），按需从官方源下载并校验固定 SHA-256 的 **Ubuntu Base 24.04.5** 或 **Alpine Linux 3.21.3** rootfs，将当前激活项目绑定挂载至容器内 `/workspace`；`WorkspaceDocumentsProvider.kt` 通过 Android SAF 将工作区暴露给系统文件管理器。
+- **跨平台媒体桥接 (`WorkspaceMediaService` + `WorkspaceMediaBridgeTool`)**：桌面端调用本机 `ffmpeg` / `ffprobe`，Android 端经 PRoot Linux 容器内 `ffmpeg` 执行视频抽帧拼图（`media_storyboard_codec.dart`）与音频转码，供多模态 Agent 审查工作区媒体文件。
 
 ---
 
@@ -403,10 +412,10 @@ graph LR
 
 #### 视觉、动效与触觉设计系统 (`lib/ui/core/theme/` & `widgets/`)
 
-- **主题与动态强调色**：`AppTheme` + `AppColorsExtension`（语义色彩令牌）+ `ThemeContextX`（`context.colors` / `context.isDarkMode` / `context.shadowSubtle` 等快捷读取）+ `AppAccentController` + `M3AccentTokens` / `buildM3AccentTokens`（8 种 MD3 `DynamicScheme`，支持默认蓝 / 跟随当前图片主色盘 `PaletteService` / 手动种子色），深色模式卡片与缩略图禁止叠加彩色扩散发光阴影。
+- **主题与动态强调色**：`AppTheme` + `AppColorsExtension`（语义色彩令牌）+ `ThemeContextX`（`context.colors` / `context.isDarkMode` / `context.shadowSubtle` 等快捷读取）+ `AppAccentController` + `M3AccentTokens` / `buildM3AccentTokens`（8 种 MD3 `DynamicScheme`，出厂默认手动种子色摩卡棕 `#B18164` + 跟随强调色柔和微染背景，支持手动种子色 / 跟随系统强调色 / 跟随当前图片主色盘 `PaletteService` / 经典默认蓝，以及跟随强调色微染 / 经典中性 / 自定义三档背景色；弱化文本在亮色与自定义表面上按 WCAG AA 对比度校准；深色模式卡片与缩略图禁止叠加彩色扩散发光阴影）。
 - **统一令牌与触感反馈**：
-  - 间距、圆角与透明度收口至 `AppTokens`（`AppSpacing` 含半步令牌 `xsSm` / `smMd` / `mdLg`、`AppRadius`、`AppOpacity`），时长与曲线收口至 `AppMotion`（支持系统减少动画降级）。
-  - `AppHaptics` 提供 4 级移动端触感反馈（`selection` / `light` / `medium` / `heavy`，桌面端静默降级）；`AppTactilePressable` 与 `AppTactileSurface` 提供 L1–L4 按压深度、3D 倾斜与弹簧回正。
+  - 间距、圆角、同心胶囊内边距与透明度收口至 `AppTokens`（`AppSpacing` 含半步令牌 `xsSm` / `smMd` / `mdLg`、`AppRadius`、`AppPillMetrics`、`AppOpacity`），时长与曲线收口至 `AppMotion`（支持系统减少动画降级）。
+  - `AppHaptics` 提供 4 级移动端触感反馈（`selection` / `light` / `medium` / `heavy`，桌面端静默降级）；`AppTactilePressable` 与 `AppTactileSurface` 提供 L1–L4 按压深度、3D 倾斜（行级控件与宽条禁用倾斜）与弹簧回正。
   - 单行图标与文字对齐统一使用 `AppIconLabel`（基于 `TextPainter` 光学中轴对齐，禁用硬编码位移）；悬浮提示统一使用 `AppTooltip`；多视图切换优先使用 `AppPageStack` 单向入场，避免交叉淡入淡出造成文字叠影。
 
 ---

@@ -6,17 +6,15 @@ import 'package:novelai_harness/ui/core/theme/app_motion.dart';
 import 'package:novelai_harness/ui/core/theme/app_tokens.dart';
 import 'package:novelai_harness/ui/core/theme/m3_accent_tokens.dart';
 
-/// 应用视觉主题与调色板 (Notion 风格暖纸本极简工作台)
+/// 应用视觉主题与调色板 (Material 3 动态强调色 + 低噪中性层级工作台)
 ///
-/// 主题在默认状态下使用 Notion 原生色板；当用户启用 MD3 自适应取色
-/// (图片主色/手动种子色) 时，仅强调色族 token (primary/primaryLight/
-/// primaryDark/primaryTint/borderFocus/accent) 替换为 DynamicScheme 推导值，
-/// 中性色 (背景层级/文字/边框) 保持 Notion 观感，避免整站洗色。
+/// 出厂默认以摩卡棕 (`#B18164`) 种子色经 MD3 DynamicScheme 推导强调色与跟随微染表面；
+/// 切换为经典默认蓝 (`AppAccentMode.defaultBlue`) 或经典中性背景时回落中性基底色板。
 class AppTheme {
-  // --- 基础色板 Tokens (Notion Style) ---
-  static const Color paperWarmth = Color(0xFFF6F5F4); // Page canvas / 暖纸底色
+  // --- 基础中性与经典蓝调色板 Tokens ---
+  static const Color paperWarmth = Color(0xFFF6F5F4); // Page canvas / 浅灰底色
   static const Color pureWhite = Color(0xFFFFFFFF); // Card surfaces / 纯白卡片
-  static const Color notionBlue = Color(0xFF0075DE); // Primary CTA fill / 核心操作蓝
+  static const Color notionBlue = Color(0xFF0075DE); // Primary CTA fill / 经典操作蓝
   static const Color defaultAccentSeed = Color(
     kDefaultAccentSeedArgb,
   ); // 出厂默认强调色种子 / 摩卡棕 (#B18164)
@@ -85,14 +83,14 @@ class AppTheme {
     leadingDistribution: leadingDistribution,
   );
 
-  /// 默认亮色主题 (Notion 暖纸本)
+  /// 默认亮色中性基底主题
   static ThemeData get lightTheme => buildTheme(Brightness.light);
 
-  /// 默认暗色主题 (Notion Minimal Dark)
+  /// 默认暗色中性基底主题
   static ThemeData get darkTheme => buildTheme(Brightness.dark);
 
   /// 按当前强调色状态构建亮色主题 (main.dart 根节点监听调用)；
-  /// [accent] 为 null 或种子色为空时回落 Notion 原生色板。
+  /// [accent] 为 null 时使用出厂默认种子色 (#B18164) 走 MD3 推导管线。
   static ThemeData lightThemeFor(AccentThemeState? accent) =>
       _buildAccent(Brightness.light, accent);
 

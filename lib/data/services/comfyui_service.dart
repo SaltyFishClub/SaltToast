@@ -4,7 +4,7 @@
 /// 路由驱动 ComfyUI：推送提示词 / 分辨率 / 采样参数、请求排队、轮询成品图。
 /// 服务地址可自定义 (默认本机，支持局域网手机/平板联机场景)。
 ///
-/// 协议事实源：reference/PromptToolkit `nodes/ai_bridge.py`。
+/// 协议事实源：PromptToolkit 的 `nodes/ai_bridge.py`。
 library;
 
 import 'dart:async';

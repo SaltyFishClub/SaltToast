@@ -205,7 +205,7 @@ extension _PromptComboEditorSections on _PromptComboEditDialogState {
     final colors = context.colors;
 
     return [
-      // 1. 标题 (Notion 页面大标题风格，无外框)
+      // 1. 标题 (无外框大标题样式)
       _FieldLabel(text: '${l10n.libraryEditFieldTitle} *'),
       AppErrorShake(
         trigger: _titleShakeTrigger,

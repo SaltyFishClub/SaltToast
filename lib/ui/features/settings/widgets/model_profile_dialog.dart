@@ -37,7 +37,7 @@ class ModelProfileResult {
 
 /// 单个模型的详细设置弹窗
 ///
-/// 采用 Notion 极简一体无分割线布局：柔底分组区块、低噪无框输入框、
+/// 采用低噪一体无分割线布局：柔底分组区块、低噪无框输入框、
 /// 能力开关与思考等级联动揭示。
 class ModelProfileDialog extends StatefulWidget {
   final LlmModelConfig model;

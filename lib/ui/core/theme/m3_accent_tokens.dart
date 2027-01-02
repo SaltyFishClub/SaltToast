@@ -6,9 +6,9 @@ import 'package:material_color_utilities/material_color_utilities.dart';
 
 import 'package:novelai_harness/data/models/app_config.dart';
 
-/// 亮色模式精选背景预设 (首个为默认 Notion 暖纸)
+/// 亮色模式精选背景预设 (首个为默认中性浅灰)
 const List<Color> kLightBackgroundPresets = [
-  Color(0xFFF6F5F4), // 暖纸默认
+  Color(0xFFF6F5F4), // 浅灰默认
   Color(0xFFFFFFFF), // 纯白
   Color(0xFFF1F5F9), // 晨雾冷灰
   Color(0xFFF6F0E4), // 羊皮纸
@@ -17,9 +17,9 @@ const List<Color> kLightBackgroundPresets = [
   Color(0xFFF2F1F8), // 淡薰衣草
 ];
 
-/// 深色模式精选背景预设 (首个为默认 Notion 暗灰)
+/// 深色模式精选背景预设 (首个为默认中性暗灰)
 const List<Color> kDarkBackgroundPresets = [
-  Color(0xFF191919), // Notion 暗灰
+  Color(0xFF191919), // 默认暗灰
   Color(0xFF0D0D0F), // 极夜纯黑
   Color(0xFF131822), // 午夜蓝灰
   Color(0xFF181622), // 曜石紫灰
@@ -201,7 +201,7 @@ M3AccentTokens buildM3AccentTokens({
 
 /// 根据背景模式与配置推导四层背景、边框及文字中性色。
 ///
-/// 返回 `null` 表示沿用默认 Notion 色板 (`AppColorsExtension.light/dark`)。
+/// 返回 `null` 表示沿用默认中性基底色板 (`AppColorsExtension.light/dark`)。
 AppSurfaceTokens? buildSurfaceTokens({
   required Brightness brightness,
   required AppBackgroundMode mode,

@@ -133,7 +133,7 @@ CharacterChipDisplay resolveCharacterChipDisplay(
 ///
 /// 键盘交互 (方向键循环切换 / ESC 退出) 统一由 StudioView 的全局
 
-// ==================== Notion 风格画板悬浮操作栏 ====================
+// ==================== 画板悬浮操作栏 ====================
 
 /// 角色或水印位置编辑中悬浮的控制栏 (顶部快捷切换/锚点 + 右下角完成编辑微胶囊)
 class CanvasPositionFloatingControls extends StatelessWidget {
@@ -239,7 +239,7 @@ class CanvasPositionFloatingControls extends StatelessWidget {
             ),
           ),
 
-        // 2. 右下角：Notion 风格完成编辑胶囊（避让移动端底部全面屏指示条）
+        // 2. 右下角：完成编辑胶囊（避让移动端底部全面屏指示条）
         Positioned(
           bottom: safePadding.bottom + 18,
           right: safePadding.right + 18,

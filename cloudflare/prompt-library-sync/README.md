@@ -13,9 +13,11 @@
 
 ## 部署与升级
 
+应用内已支持通过 Cloudflare API Token 一键创建 D1、写入 `SYNC_TOKEN` 并部署/升级 Worker（设置 → 云同步或首次引导中可用）；如需通过命令行手动部署或升级：
+
 ```bash
 cd cloudflare/prompt-library-sync
-npm install
+npm ci
 npx wrangler login
 # 首次部署需先创建 D1 并初始化表结构：
 # npx wrangler d1 create prompt_library_sync
@@ -24,7 +26,7 @@ npx wrangler login
 npm run deploy
 ```
 
-> 从旧版 v1 升级直接运行 `npm run deploy` 即可，无需手动改表。
+> 从旧版 v1 升级直接重新部署即可，无需手动改表。修改 `src/` 或 `wrangler.toml` 后需在仓库根目录执行 `dart run tool/sync_cloudflare_worker_assets.dart` 同步内嵌打包资产，并通过 `npm run check && npm run bundle:check && npm test` 校验。
 
 ## 接口列表
 

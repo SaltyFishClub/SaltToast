@@ -1,7 +1,7 @@
 import 'package:novelai_harness/core/harness/providers/llm_cache_config.dart';
 import 'package:novelai_harness/core/utils/llm_endpoint_normalizer.dart';
 
-/// 对齐 reference/pi 的 OpenAI key / Anthropic 三断点 / affinity 策略。
+/// 对齐 pi 的 OpenAI key / Anthropic 三断点 / affinity 策略。
 /// 协议已明确（`/messages`、`/responses`）或可信官方域名在自动模式下自动启用；
 /// 未知 `/chat/completions` 中转站不猜请求体格式，保持 `auto`。
 class PromptCachePolicy {

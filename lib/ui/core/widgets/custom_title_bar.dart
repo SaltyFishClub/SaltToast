@@ -11,7 +11,7 @@ import 'package:novelai_harness/ui/core/widgets/app_tactile_pressable.dart';
 import 'package:novelai_harness/ui/core/widgets/app_tooltip.dart';
 import 'package:novelai_harness/ui/core/widgets/window_controls_state.dart';
 
-/// 自定义 Notion 风格工作台标题栏 (支持窗口拖动、双击缩放与三键控制)
+/// 自定义工作台标题栏 (支持窗口拖动、双击缩放与三键控制)
 class CustomTitleBar extends StatefulWidget implements PreferredSizeWidget {
   /// 标题栏背景色 (缺省跟随 [AppColorsExtension.canvasBackground])
   final Color? backgroundColor;

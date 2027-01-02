@@ -105,7 +105,7 @@ class CanvasImageNode {
   }
 }
 
-/// 自由大画布上的便利贴节点 (Notion 风格便签卡片)
+/// 自由大画布上的便利贴节点
 @immutable
 class CanvasNoteNode {
   final String id;

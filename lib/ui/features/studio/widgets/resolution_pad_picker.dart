@@ -37,7 +37,7 @@ enum _ResolutionInputMode { pad, ratioMp }
 
 enum _SavedResolutionFilter { all, favorites, recents }
 
-/// Notion 浅色风格与 2D 可视化交互手写板 + 比例像素模式相结合的分辨率选择器
+/// 2D 可视化交互手写板与比例像素模式相结合的分辨率选择器
 class ResolutionPadPicker extends StatefulWidget {
   final int width;
   final int height;

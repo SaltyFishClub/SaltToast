@@ -19,7 +19,7 @@ import 'package:novelai_harness/ui/features/studio/widgets/prompt_panel_shared.d
 import 'package:novelai_harness/ui/features/studio/widgets/rich_prompt_text_controller.dart';
 import 'package:novelai_harness/ui/features/studio/widgets/studio_shared.dart';
 
-/// 侧边栏页面三：局部修复与焦点特写配置页 (Notion 极简风格)
+/// 侧边栏页面三：局部修复与焦点特写配置页
 class InpaintPage extends StatefulWidget {
   final StudioViewModel viewModel;
   final bool showHeader;

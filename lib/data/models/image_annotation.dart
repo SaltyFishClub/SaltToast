@@ -26,14 +26,14 @@ enum AnnotationType {
   }
 }
 
-/// Notion 风格预设色彩调色板 (蓝、紫、粉、琥珀、翠绿、石板灰)
+/// 批注预设色彩调色板 (蓝、紫、粉、琥珀、翠绿、石板灰)
 const List<Color> kAnnotationPalette = [
-  Color(0xFF2383E2), // Notion Blue
-  Color(0xFF9065B0), // Notion Purple
-  Color(0xFFC14C8A), // Notion Pink
-  Color(0xFFD9730D), // Notion Amber
-  Color(0xFF0F7B6C), // Notion Green
-  Color(0xFF787774), // Notion Gray
+  Color(0xFF2383E2), // Blue
+  Color(0xFF9065B0), // Purple
+  Color(0xFFC14C8A), // Pink
+  Color(0xFFD9730D), // Amber
+  Color(0xFF0F7B6C), // Green
+  Color(0xFF787774), // Gray
 ];
 
 /// 单条图片批注模型

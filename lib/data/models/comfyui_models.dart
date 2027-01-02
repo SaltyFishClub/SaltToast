@@ -1,6 +1,6 @@
 /// ComfyUI 模式数据模型：PromptToolkit AI Bridge (HTTP) 的实体与快照。
 ///
-/// Bridge 事实源：reference/PromptToolkit (custom_nodes) 的 `nodes/ai_bridge.py`，
+/// Bridge 协议事实源：PromptToolkit (custom_nodes) 的 `nodes/ai_bridge.py`，
 /// 路由前缀 `/pt/ai/*`：
 /// - PromptPanel 节点注册正向提示词 (`/pt/ai/prompt`)；
 /// - ResolutionMasterPT 节点注册分辨率 (`/pt/ai/resolution`)；

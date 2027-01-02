@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 /// 应用语义色彩设计令牌 (ThemeExtension 体系)
 ///
 /// 统一管理界面的背景层级、边框、文字、强调色及业务状态色彩，
-/// 支持 Light (Notion Warm Paper) 与 Dark (Notion Minimal Dark) 的平滑过渡。
+/// 支持亮色与深色中性基底调色板的平滑过渡。
 @immutable
 class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
   // --- 背景层级 ---
@@ -93,7 +93,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     this.enableGlassEffect = true,
   });
 
-  /// 亮色调色板 (Notion 暖纸本工作台)
+  /// 亮色中性基底调色板
   static const AppColorsExtension light = AppColorsExtension(
     canvasBackground: Color(0xFFF6F5F4),
     cardBackground: Color(0xFFFFFFFF),
@@ -125,7 +125,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     tagMeta: Color(0xFFE65100),
   );
 
-  /// 深色调色板 (Notion Minimal Dark)
+  /// 深色中性基底调色板
   static const AppColorsExtension dark = AppColorsExtension(
     canvasBackground: Color(0xFF191919),
     cardBackground: Color(0xFF202020),

@@ -63,7 +63,7 @@ class ContextMenuDivider extends ContextMenuAction {
 /// 在指定窗口全局坐标弹出工作台右键菜单 (点击外部、滚轮或 ESC 关闭)。
 /// 入参 [position] 传指针事件的 `globalPosition` 即可：内部会经
 /// [globalToOverlayPosition] 换算到根 Overlay 布局坐标系，UI 缩放 (Ctrl+=/-)
-/// 下依然精准落在点击处。样式沿用应用统一的 Notion 蓝白设计语言。
+/// 下依然精准落在点击处。样式沿用应用统一的设计令牌与主题语言。
 void showAppContextMenu(
   BuildContext context, {
   required Offset position,

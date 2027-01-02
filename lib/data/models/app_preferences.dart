@@ -47,7 +47,7 @@ String localePreferenceStorage(AppLocalePreference locale) => switch (locale) {
 const int kDefaultAccentSeedArgb = 0xFFB18164;
 const String kDefaultAccentSeedHex = '#B18164';
 
-/// 主题强调色来源 (跟随系统强调色 / 经典 Notion 蓝 / 跟随当前图片自适应 / 手动指定种子色)
+/// 主题强调色来源 (跟随系统强调色 / 经典默认蓝 / 跟随当前图片自适应 / 手动指定种子色)
 ///
 /// 纯 Dart 枚举；种子色推导与主题注入见 ui/core/theme/m3_accent_tokens.dart。
 enum AppAccentMode { system, defaultBlue, adaptive, manual }
@@ -144,7 +144,7 @@ int clampMaxFrameRateValue(int value) {
   return value.clamp(kMinFrameRate, kMaxFrameRateLimit);
 }
 
-/// 界面背景色来源 (经典中性纸本/暗灰 / 跟随强调色柔和微染 / 自定义背景色)
+/// 界面背景色来源 (经典中性浅灰/暗灰 / 跟随强调色柔和微染 / 自定义背景色)
 ///
 /// 纯 Dart 枚举；四层背景与对比度推导见 ui/core/theme/m3_accent_tokens.dart。
 enum AppBackgroundMode { defaultNotion, followAccent, custom }

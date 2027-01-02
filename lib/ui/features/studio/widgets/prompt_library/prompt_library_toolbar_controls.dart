@@ -536,7 +536,7 @@ extension _PromptLibraryToolbarControls on _PromptLibraryViewState {
     );
   }
 
-  /// 统一 Notion 风格管理弹出菜单 (导出 / 导入 / 云同步设置与恢复)
+  /// 统一管理弹出菜单 (导出 / 导入 / 云同步设置与恢复)
   Widget _buildManageMenu(BuildContext context, {required bool compact}) {
     final l10n = context.l10n;
 

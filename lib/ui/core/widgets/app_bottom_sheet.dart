@@ -8,7 +8,7 @@ import 'package:novelai_harness/ui/core/theme/theme_context_extensions.dart';
 
 /// 统一移动端底部弹层 (BottomSheet) 原子外壳：
 /// - 顶部 [AppRadius.xl] 圆角与居中拖动手柄；
-/// - 零四周硬边框、零硬分割线，与全站 Notion 极简浮窗视觉语言一致；
+/// - 零四周硬边框、零硬分割线，与全站低噪圆润浮窗视觉语言一致；
 /// - 自动处理底部安全区 (`SafeArea(top: false)`) 与最大高度约束，内容少时紧凑贴合。
 Future<T?> showAppBottomSheet<T>({
   required BuildContext context,

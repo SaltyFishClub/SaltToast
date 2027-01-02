@@ -292,7 +292,7 @@ abstract final class SkillSettingsActions {
   }
 }
 
-/// 技能导入方式选择卡片 (Notion 风格可点击选项行)
+/// 技能导入方式选择卡片 (可点击选项行)
 class _SkillImportOptionCard extends StatelessWidget {
   final IconData icon;
   final String title;

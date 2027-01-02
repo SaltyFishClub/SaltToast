@@ -818,7 +818,7 @@ void main() {
     );
 
     testWidgets(
-      'Manage menu opens Notion context menu and sync dialog supports inline overwrite confirmation',
+      'Manage menu opens context menu and sync dialog supports inline overwrite confirmation',
       (tester) async {
         tester.view.physicalSize = const Size(1200, 800);
         tester.view.devicePixelRatio = 1.0;
@@ -849,7 +849,7 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
 
-        // Tap Manage button -> opens Notion-style context menu
+        // Tap Manage button -> opens context menu
         final manageBtn = find.byKey(const Key('library_manage_menu_button'));
         expect(manageBtn, findsOneWidget);
         await tester.tap(manageBtn);

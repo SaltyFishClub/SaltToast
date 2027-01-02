@@ -9,7 +9,7 @@ import 'package:novelai_harness/ui/core/widgets/app_transitions.dart';
 /// 统一操作确认弹窗与破坏性警告对话框 (AppConfirmDialog)
 ///
 /// 复用 [AppDialogScaffold] (minimalChrome) 与 [AppActionButton]，
-/// 与全应用所有浮窗保持统一的 Notion 极简圆角、描边、阴影与 ESC 行为。
+/// 与全应用所有浮窗保持统一的圆角、描边、阴影与 ESC 行为。
 class AppConfirmDialog extends StatelessWidget {
   /// 弹窗标题
   final String title;

@@ -32,7 +32,7 @@ import 'package:novelai_harness/ui/core/widgets/zoom_safe_scrollable_selection.d
 part 'licenses/open_source_licenses_detail.dart';
 part 'licenses/open_source_licenses_sidebar.dart';
 
-/// 自研开源许可整页视图（完全沿用设置页的 Notion 极简圆润双栏 / 窄屏目录设计语言）
+/// 自研开源许可整页视图（沿用设置页的圆润双栏 / 窄屏目录设计语言）
 class OpenSourceLicensesPage extends StatefulWidget {
   final String applicationName;
   final String applicationVersion;

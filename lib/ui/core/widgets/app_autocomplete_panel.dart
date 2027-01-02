@@ -13,7 +13,7 @@ import 'package:novelai_harness/ui/core/widgets/app_tactile_pressable.dart';
 ///
 /// 核心职责：
 /// 提供通用泛型浮动补全面板外壳，
-/// 内置 Notion 投影、键盘方向键平滑滚动跟随、光标静止位移防误触机制 (250ms 冷却与 2.5px 容差)
+/// 内置统一浮层投影、键盘方向键平滑滚动跟随、光标静止位移防误触机制 (250ms 冷却与 2.5px 容差)
 /// 以及参数化驱动的条目构建器。
 class AppAutocompletePanel<T> extends StatefulWidget {
   /// 建议条目列表

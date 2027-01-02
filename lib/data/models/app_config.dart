@@ -59,10 +59,10 @@ class AppConfig {
   /// 手动模式下的种子色 (存储为 #RRGGBB 文本，null = 未指定)
   final String? accentSeedColor;
 
-  /// 背景色来源 (默认 Notion / 跟随强调色微染 / 自定义背景色)
+  /// 背景色来源 (经典中性 / 跟随强调色微染 / 自定义背景色)
   final AppBackgroundMode backgroundMode;
 
-  /// 自定义亮色模式画布背景色 (#RRGGBB，null = 使用默认暖纸 #F6F5F4)
+  /// 自定义亮色模式画布背景色 (#RRGGBB，null = 使用默认浅灰底 #F6F5F4)
   final String? customLightBackgroundColor;
 
   /// 自定义深色模式画布背景色 (#RRGGBB，null = 使用默认暗灰 #191919)

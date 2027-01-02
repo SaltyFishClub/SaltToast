@@ -64,9 +64,9 @@ class _AppColorPickerDialogState extends State<AppColorPickerDialog> {
   final AppErrorShakeController _hexShakeController = AppErrorShakeController();
   String? _hexError;
 
-  /// 预设种子色板 (Notion 语义色系 + 常用 MD3 种子色)
+  /// 预设种子色板 (常用语义色系与 MD3 种子色)
   static const List<Color> _kPresets = [
-    Color(0xFF0075DE), // Notion 蓝
+    Color(0xFF0075DE), // 经典蓝
     Color(0xFF097FE8), // 信号蓝
     Color(0xFF3949AB), // 靛蓝
     Color(0xFF7B1FA2), // 紫

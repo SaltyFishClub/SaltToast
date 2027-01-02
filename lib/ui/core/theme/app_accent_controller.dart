@@ -31,7 +31,7 @@ class AccentThemeState {
   /// 背景色来源模式 (经典中性 / 跟随强调色微染 / 自定义背景色)
   final AppBackgroundMode backgroundMode;
 
-  /// 自定义亮色画布背景色 (null = 默认暖纸)
+  /// 自定义亮色画布背景色 (null = 默认浅灰底)
   final Color? customLightBackground;
 
   /// 自定义深色画布背景色 (null = 默认暗灰)

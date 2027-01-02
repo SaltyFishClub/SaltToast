@@ -21,7 +21,7 @@ enum AppSurfaceElevation {
   panel,
 }
 
-/// Notion 风格无框轻底分组容器 (`elevatedBackground` + 圆角 + 自适应扁平兜底边框 + 语义表面层级)。
+/// 无框轻底分组容器 (`elevatedBackground` + 圆角 + 自适应扁平兜底边框 + 语义表面层级)。
 ///
 /// 统一封装 `AppSurfaceToneScope`、`context.surfaceBorder` 与 `AppSurfaceElevation`，
 /// 并在启用圆角裁剪 (`clipBehavior != Clip.none`) 时将边框绘制于 `foregroundDecoration` 防止子内容压边。

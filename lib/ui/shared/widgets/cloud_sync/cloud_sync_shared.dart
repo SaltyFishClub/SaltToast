@@ -191,7 +191,7 @@ class CloudSyncDeltaSummary extends StatelessWidget {
   }
 }
 
-/// 统一云同步状态概览卡片（快捷浮窗与设置页共用，Notion 极简圆角无重框风格）
+/// 统一云同步状态概览卡片（快捷浮窗与设置页共用，圆角无重框样式）
 class CloudSyncStatusCard extends StatelessWidget {
   final bool isReady;
   final bool isSyncing;

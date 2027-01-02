@@ -20,7 +20,7 @@ import 'package:novelai_harness/ui/core/widgets/app_transitions.dart';
 import 'package:novelai_harness/ui/features/studio/view_models/studio_view_model.dart';
 import 'package:path/path.dart' as p;
 
-/// 水印设置面板 (Notion 极简风格：侧栏仅展示水印图像、位置胶囊与属性微调，画板联动 2D 交互定位)
+/// 水印设置面板 (侧栏仅展示水印图像、位置胶囊与属性微调，画板联动 2D 交互定位)
 ///
 /// 支持能力：
 /// - 手动 2D 画板拖拽定位 / 缩放；

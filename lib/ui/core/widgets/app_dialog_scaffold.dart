@@ -12,7 +12,7 @@ import 'package:novelai_harness/ui/core/widgets/app_transitions.dart';
 /// 统一模态对话框外壳 (Dialog Scaffold)
 ///
 /// 具备：
-/// 1. 统一的 Notion 质感外框、圆角、背景与亮暗自适应阴影；
+/// 1. 统一的浮窗外框、圆角、背景与亮暗自适应阴影；
 /// 2. 顶部标准标题栏 (标题 + 可选副标题 + 关闭按钮)；
 /// 3. ESC 快捷键自动捕获与退出——**内部输入框聚焦时首次 ESC 只退焦**，
 ///    不直接关弹窗丢数据 (第二次 ESC 才关闭)；
@@ -35,7 +35,7 @@ class AppDialogScaffold extends StatelessWidget {
   /// 左侧双栏槽位宽度 (默认 200，对齐设置弹窗侧栏规格)
   final double sidebarWidth;
 
-  /// 是否采用 Notion 极简一体无分割线样式 (参考 MetadataReaderDialog)：
+  /// 是否采用低噪一体无分割线样式 (参考 MetadataReaderDialog)：
   /// 去除顶栏/底栏分割线与底栏异色条，视觉更轻盈低噪。
   final bool minimalChrome;
 

@@ -10,7 +10,7 @@ import 'package:novelai_harness/ui/core/widgets/app_tactile_pressable.dart';
 import 'package:novelai_harness/ui/core/widgets/app_tactile_surface.dart';
 import 'package:novelai_harness/ui/features/studio/widgets/tag_suggestion_tile.dart';
 
-/// 自动补全浮动卡片视图 (Notion 极简风格，无多余头部，支持键盘自然平滑可视导航)
+/// 自动补全浮动卡片视图 (低噪无多余头部，支持键盘自然平滑可视导航)
 class TagAutocompleteCard extends StatefulWidget {
   final List<TagSuggestion> suggestions;
   final int selectedIndex;

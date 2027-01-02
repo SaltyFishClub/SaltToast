@@ -383,7 +383,7 @@ class _StudioSidebarState extends State<StudioSidebar>
       );
     }
 
-    // 方案 C 默认形态：彻底去壳，直接融入 canvasBackground 暖纸/暗灰画布底
+    // 默认形态：去壳融入 canvasBackground 统一画布底色
     // 外层左侧留白 8px，与右侧工作台/词库卡片的 8px 外边距完全对称；
     // 底部留白 20px (卡片外边距 8px + GenerateDock 底内边距 12px)，使 38px 设置按钮与右侧 38px 生成按钮底边及中轴完全齐平。
     return Material(

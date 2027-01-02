@@ -23,7 +23,7 @@ const String _kAllFilterSentinel = '__all__';
 
 /// 悬浮在 Agent 输入框上方的词库 `@` 补全面板：
 /// 与模型/思考选择器 (`_ModelThinkingPickerSheet`) 及底部词库按钮浮层保持完全一致的
-/// Notion 极简卡片语言（单行 40px 轻盈行高、柔和滑动胶囊筛条、零内嵌 Tooltip）。
+/// 低噪卡片语言（单行 40px 轻盈行高、柔和滑动胶囊筛条、零内嵌 Tooltip）。
 class CharacterMentionPanel extends StatelessWidget {
   final List<MentionSuggestionItem> items;
   final int selectedIndex;

@@ -31,7 +31,7 @@ import 'package:novelai_harness/ui/features/settings/widgets/settings_shared.dar
 
 /// Skill 查看 / 编辑 / 导入对话框 (支持 Pi 标准 SKILL.md 导入导出与包内资源预览)
 ///
-/// 采用 Notion 极简一体无分割线布局，柔底输入框与平滑滚轮。
+/// 采用低噪一体无分割线布局，柔底输入框与平滑滚轮。
 class SkillEditorDialog extends StatefulWidget {
   final Skill? skill;
   final bool isImportMode;

@@ -42,7 +42,7 @@ import 'package:novelai_harness/ui/features/studio/widgets/chat_mention_text_con
 import 'package:novelai_harness/ui/features/studio/widgets/prompt_panel_shared.dart';
 
 /// 词组合预设新建/编辑弹窗：
-/// Notion 极简一体布局，零内部分割线、零图像空边框。
+/// 低噪一体布局，零内部分割线、零图像空边框。
 
 part 'prompt_combo_editor/prompt_combo_draft_models.dart';
 part 'prompt_combo_editor/prompt_combo_editor_sections.dart';

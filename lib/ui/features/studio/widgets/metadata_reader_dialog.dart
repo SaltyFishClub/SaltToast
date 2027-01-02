@@ -26,7 +26,7 @@ import 'package:novelai_harness/ui/core/widgets/smooth_wheel_scroll_controller.d
 import 'package:novelai_harness/ui/features/studio/view_models/studio_view_model.dart';
 
 /// 图片元数据读取与查看弹窗：
-/// Notion 极简一体布局，零内部分割线、零图像空边框、少框低噪。
+/// 低噪一体布局，零内部分割线、零图像空边框、少框低噪。
 class MetadataReaderDialog extends StatefulWidget {
   final ImageMetadataResult metadata;
   final Uint8List? imageBytes;

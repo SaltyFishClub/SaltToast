@@ -452,7 +452,7 @@ class _ImageCanvasCardState extends State<ImageCanvasCard>
     final compactRightSafe = widget.compact ? mediaPadding.right : 0.0;
 
     return ColoredBox(
-      color: context.colors.canvasBackground, // Notion 统一暖纸本底色
+      color: context.colors.canvasBackground, // 统一画布底色
       child: LayoutBuilder(
         builder: (context, canvasConstraints) {
           final trayWidth = widget.compact

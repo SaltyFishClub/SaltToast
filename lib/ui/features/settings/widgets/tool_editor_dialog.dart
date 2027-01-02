@@ -22,7 +22,7 @@ import 'package:novelai_harness/ui/features/settings/widgets/settings_shared.dar
 
 /// Tool 查看 Schema / 编辑 / 新建自定义工具对话框 (Pi 风格工具构建器)
 ///
-/// 采用 Notion 极简一体无分割线布局：
+/// 采用低噪一体无分割线布局：
 /// 只读 Schema 模式直接渲染轻底可划选文档块 (零禁用态灰框)；
 /// 编辑模式提供柔底无框表单与一键 JSON 格式化。
 class ToolEditorDialog extends StatefulWidget {

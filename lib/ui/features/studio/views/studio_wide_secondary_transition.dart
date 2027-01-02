@@ -48,7 +48,7 @@ class StudioWideLayout extends StatelessWidget {
 
     return Column(
       children: [
-        // 顶部自定义 Notion 风格标题栏 (支持窗口拖拽、账号/后端状态胶囊与三键控制)
+        // 顶部自定义标题栏 (支持窗口拖拽、账号/后端状态胶囊与三键控制)
         if (!context.isMacPlatform)
           CustomTitleBar(
             trailing: StudioTourAnchor(
