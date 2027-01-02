@@ -382,9 +382,6 @@ abstract final class ConfigSectionCodecs {
     return <String, Object?>{
       ConfigStorageKeys.comfyUiEnabled: config.comfyUiEnabled,
       ConfigStorageKeys.comfyUiBaseUrl: config.comfyUiBaseUrl,
-      ConfigStorageKeys.comfyUiPromptNodeId: config.comfyUiPromptNodeId,
-      ConfigStorageKeys.comfyUiResolutionNodeId: config.comfyUiResolutionNodeId,
-      ConfigStorageKeys.comfyUiParamsNodeId: config.comfyUiParamsNodeId,
       ConfigStorageKeys.comfyUiSampler: config.comfyUiSampler,
       ConfigStorageKeys.comfyUiScheduler: config.comfyUiScheduler,
       ConfigStorageKeys.promptSyncEndpoint: config.promptSyncEndpoint,

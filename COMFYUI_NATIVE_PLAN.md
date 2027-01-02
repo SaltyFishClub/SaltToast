@@ -59,19 +59,19 @@ graph LR
 - [x] **纯 Dart 单元测试** (`test/comfyui_service_test.dart`)：
   - 覆盖原生 REST 接口、`/history` 工作流捕获与坐标提取、SDXL/Flux 拓扑自动槽位识别、模型/TE/VAE 覆写、动态 LoRA 链图注入（单/多 LoRA、仅 Model 无 CLIP 回退 `LoraLoaderModelOnly`、禁用跳过）、WebSocket 二进制预览帧与事件解析
 
-### Phase 1B — 控制器重构、参数工作台（模型/TE/VAE + LoRA 栈）与全界面适配
-- [ ] **配置与控制器重构**：
+### Phase 1B — 控制器重构、参数工作台（模型/TE/VAE + LoRA 栈）与全界面适配 ✅
+- [x] **配置与控制器重构**：
   - 清理 `AppConfig` / `ConfigStorageKeys` / `ConfigSectionCodecs` / `SettingsDialog` 中废弃的 PromptToolkit Node ID 字段（`comfyUiPromptNodeId` / `comfyUiResolutionNodeId` / `comfyUiParamsNodeId`），保留旧键安全忽略以兼容老配置
   - 重构 `ComfyUiController`：连接 `/system_stats`、拉取当前工作流所需 `/object_info`（采样器/调度器/LoRA/模型组件）、一键捕获最近工作流、导入 PNG/API JSON、管理模板/模型组件/LoRA 栈与 LoRA 组合、WebSocket 实时驱动 `liveProgressController`（步数 + 潜空间预览帧）、真正中止（`POST /interrupt` + `POST /queue` 删除）与按 `prompt_id` 精确拉取 Batch 全部分辨率图片
-- [ ] **参数页与提示词页 UI**：
-  - 重写 `parameters_comfy_sections.dart`：
-    1. 连接状态与工作流管理卡（服务状态 + GPU 信息、当前工作流切换、一键捕获最近工作流、导入 PNG/JSON、重命名/删除、打开工作流画布入口）
+- [x] **参数页与提示词页 UI**：
+  - 重写 `parameters_comfy_sections.dart` 并新增 `parameters_comfy_lora_section.dart`：
+    1. 连接状态与工作流管理卡（服务状态 + GPU 信息、当前工作流切换、一键捕获最近工作流、导入 PNG/JSON、重命名/删除）
     2. 动态模型组件区（按当前工作流自动显示 Checkpoint / UNET / TE / VAE 下拉选择器，支持「跟随工作流」）
-    3. 采样器 / 调度器区（含步数/CFG 提示）
+    3. 采样器 / 调度器区
     4. 动态 LoRA 栈卡片（添加 LoRA、独立开关、模型/CLIP 双权重调节、删除、保存与加载 LoRA 组合预设）
   - `PromptExtensionDeck`：ComfyUI 模式下隐藏多角色定位页签（仅保留固定词缀），避免无效入口
-  - 同步更新引导页 (`OnboardingController` / `OnboardingDrawingStep`)、设置页 (`DrawingSettingsTab`)、状态条 (`StudioStatusStrip`)、中英文 ARB 文案并执行 `flutter gen-l10n`
-- [ ] **测试与门禁**：更新 `test/comfyui_mode_ui_test.dart`，跑通 `dart run tool/gates.dart format`、`dart run tool/gates.dart analyze`（19/19 全绿）与相关测试，提交并推送
+  - 同步更新引导页 (`OnboardingController` / `OnboardingDrawingStep` / `OnboardingView`)、设置页 (`DrawingSettingsTab`)、中英文 ARB 文案并执行 `flutter gen-l10n`
+- [x] **测试与门禁**：更新 `test/comfyui_mode_ui_test.dart`，跑通 `dart run tool/gates.dart analyze`（19/19 全绿）与相关测试，提交并推送
 
 ### Phase 1C — 交互式工作流画布（Workflow Blueprint Canvas）
 - [ ] **主画布互斥模式**：在 `CanvasInteractionMode` 新增 `comfyWorkflow`，与普通看图 / 批注大画布 / 水印 / 角色定位互斥，不污染 `canvas_board.json`

@@ -78,7 +78,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,7 +87,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -6104,20 +6107,20 @@ abstract class AppLocalizations {
   /// No description provided for @vmComfyPushing.
   ///
   /// In zh, this message translates to:
-  /// **'正在向 ComfyUI 推送参数…'**
+  /// **'正在提交工作流至 ComfyUI…'**
   String get vmComfyPushing;
 
-  /// No description provided for @vmComfyBridgeUnreachable.
+  /// No description provided for @vmComfyUnreachable.
   ///
   /// In zh, this message translates to:
-  /// **'无法连接 ComfyUI Bridge：{error}'**
-  String vmComfyBridgeUnreachable(String error);
+  /// **'无法连接 ComfyUI：{error}'**
+  String vmComfyUnreachable(String error);
 
-  /// No description provided for @vmComfyNoPromptPanel.
+  /// No description provided for @vmComfyNoWorkflow.
   ///
   /// In zh, this message translates to:
-  /// **'ComfyUI 工作流中未发现 Prompt Panel 节点，请先在画布添加'**
-  String get vmComfyNoPromptPanel;
+  /// **'尚未同步工作流，请先捕获最近运行或导入 ComfyUI PNG / API JSON'**
+  String get vmComfyNoWorkflow;
 
   /// No description provided for @vmComfyQueued.
   ///
@@ -6125,10 +6128,22 @@ abstract class AppLocalizations {
   /// **'已排队，等待 ComfyUI 出图…'**
   String get vmComfyQueued;
 
+  /// No description provided for @vmComfyExecutingNode.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在执行节点 {node}…'**
+  String vmComfyExecutingNode(String node);
+
+  /// No description provided for @vmComfyNoOutputImages.
+  ///
+  /// In zh, this message translates to:
+  /// **'ComfyUI 执行完成但未产出图片，请确认工作流包含 SaveImage 或 PreviewImage 节点'**
+  String get vmComfyNoOutputImages;
+
   /// No description provided for @vmComfyWaitTimeout.
   ///
   /// In zh, this message translates to:
-  /// **'等待出图超时：请确认 ComfyUI 浏览器画布已打开 (排队需前端在线) 且工作流含 AI Image Output 节点'**
+  /// **'等待 ComfyUI 出图超时，请检查服务端队列或终端日志'**
   String get vmComfyWaitTimeout;
 
   /// No description provided for @vmComfyFailed.
@@ -6155,11 +6170,11 @@ abstract class AppLocalizations {
   /// **'ComfyUI 未连接'**
   String get comfyStatusDisconnected;
 
-  /// No description provided for @comfyBridgeNodeSummary.
+  /// No description provided for @comfyServerReady.
   ///
   /// In zh, this message translates to:
-  /// **'提示词面板 {prompts} · 分辨率 {resolutions} · 参数面板 {params}'**
-  String comfyBridgeNodeSummary(int prompts, int resolutions, int params);
+  /// **'服务在线'**
+  String get comfyServerReady;
 
   /// No description provided for @comfyBackendNovelAI.
   ///
@@ -6173,11 +6188,113 @@ abstract class AppLocalizations {
   /// **'ComfyUI'**
   String get comfyBackendComfyUI;
 
-  /// No description provided for @comfyBridgeNoPanelHint.
+  /// No description provided for @comfyWorkflowSectionTitle.
   ///
   /// In zh, this message translates to:
-  /// **'工作流缺少 Prompt Panel 节点；需安装 PromptToolkit 插件并在 ComfyUI 画布中添加节点后保持浏览器画布打开'**
-  String get comfyBridgeNoPanelHint;
+  /// **'工作流'**
+  String get comfyWorkflowSectionTitle;
+
+  /// No description provided for @comfyWorkflowEmptyHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'尚未同步工作流，在 ComfyUI 跑一次图后点「捕获最近」，或直接导入 PNG / API JSON'**
+  String get comfyWorkflowEmptyHint;
+
+  /// No description provided for @comfyCaptureLatestAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'捕获最近'**
+  String get comfyCaptureLatestAction;
+
+  /// No description provided for @comfyImportWorkflowAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'导入'**
+  String get comfyImportWorkflowAction;
+
+  /// No description provided for @comfyRenameWorkflowTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'重命名工作流'**
+  String get comfyRenameWorkflowTitle;
+
+  /// No description provided for @comfyDeleteWorkflowTooltip.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除工作流'**
+  String get comfyDeleteWorkflowTooltip;
+
+  /// No description provided for @comfyWorkflowNodeSummary.
+  ///
+  /// In zh, this message translates to:
+  /// **'{nodes} 个节点'**
+  String comfyWorkflowNodeSummary(int nodes);
+
+  /// No description provided for @comfyModelsSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'模型组件'**
+  String get comfyModelsSectionTitle;
+
+  /// No description provided for @comfyLoraSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'LoRA 组合'**
+  String get comfyLoraSectionTitle;
+
+  /// No description provided for @comfyLoraAddAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加 LoRA'**
+  String get comfyLoraAddAction;
+
+  /// No description provided for @comfyLoraEmptyHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'未添加 LoRA'**
+  String get comfyLoraEmptyHint;
+
+  /// No description provided for @comfyLoraModelStrength.
+  ///
+  /// In zh, this message translates to:
+  /// **'模型'**
+  String get comfyLoraModelStrength;
+
+  /// No description provided for @comfyLoraClipStrength.
+  ///
+  /// In zh, this message translates to:
+  /// **'CLIP'**
+  String get comfyLoraClipStrength;
+
+  /// No description provided for @comfyLoraComboSaveAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'存为组合'**
+  String get comfyLoraComboSaveAction;
+
+  /// No description provided for @comfyLoraComboApplyAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'载入组合'**
+  String get comfyLoraComboApplyAction;
+
+  /// No description provided for @comfyLoraComboNameHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'输入 LoRA 组合名称'**
+  String get comfyLoraComboNameHint;
+
+  /// No description provided for @comfyLoraNoSourceHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前工作流未识别主模型源，暂不支持动态注入 LoRA'**
+  String get comfyLoraNoSourceHint;
+
+  /// No description provided for @comfyLoraNoneAvailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器未返回可用 LoRA'**
+  String get comfyLoraNoneAvailable;
 
   /// No description provided for @comfySchedulerLabel.
   ///
@@ -6214,30 +6331,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'http://192.168.1.20:8188'**
   String get settingsComfyBaseUrlHint;
-
-  /// No description provided for @settingsComfyNodeIdsTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'目标节点 ID (可选)'**
-  String get settingsComfyNodeIdsTitle;
-
-  /// No description provided for @settingsComfyPromptNodeHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'Prompt Panel 节点 ID'**
-  String get settingsComfyPromptNodeHint;
-
-  /// No description provided for @settingsComfyResolutionNodeHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'Resolution Master 节点 ID'**
-  String get settingsComfyResolutionNodeHint;
-
-  /// No description provided for @settingsComfyParamsNodeHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'Params Panel 节点 ID'**
-  String get settingsComfyParamsNodeHint;
 
   /// No description provided for @settingsCacheModeAuto.
   ///
@@ -14084,7 +14177,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingDrawingSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'选择 NovelAI 官方接口或本地 ComfyUI Bridge'**
+  /// **'选择 NovelAI 官方接口或本地 ComfyUI 服务'**
   String get onboardingDrawingSubtitle;
 
   /// No description provided for @onboardingDrawingEngineLabel.
@@ -14132,12 +14225,8 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingDrawingComfyVerified.
   ///
   /// In zh, this message translates to:
-  /// **'连接正常 · 提示词 {prompts} / 分辨率 {resolutions} / 参数 {params}'**
-  String onboardingDrawingComfyVerified(
-    int prompts,
-    int resolutions,
-    int params,
-  );
+  /// **'连接正常 · {detail}'**
+  String onboardingDrawingComfyVerified(String detail);
 
   /// No description provided for @onboardingDrawingKeyEmpty.
   ///
@@ -14322,7 +14411,7 @@ abstract class AppLocalizations {
   /// No description provided for @studioTourEngineDesc.
   ///
   /// In zh, this message translates to:
-  /// **'在参数页顶部可随时切换 NovelAI 官方接口或本地 ComfyUI Bridge，下方参数区会自动切换为对应引擎的设置项。'**
+  /// **'在参数页顶部可随时切换 NovelAI 官方接口或本地 ComfyUI 服务，下方参数区会自动切换为对应引擎的设置项。'**
   String get studioTourEngineDesc;
 
   /// No description provided for @studioTourEnginePreviewNovelAi.

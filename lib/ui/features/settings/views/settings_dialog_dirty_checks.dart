@@ -41,13 +41,7 @@ extension _SettingsDialogDirtyChecks on _SettingsDialogState {
         _drawingDraft.rtxUpscaleScale != base.rtxUpscaleScale ||
         _drawingDraft.comfyUiEnabled != base.comfyUiEnabled ||
         _drawingDraft.comfyBaseUrlController.text.trim() !=
-            base.comfyUiBaseUrl.trim() ||
-        _drawingDraft.comfyPromptNodeController.text.trim() !=
-            base.comfyUiPromptNodeId.trim() ||
-        _drawingDraft.comfyResolutionNodeController.text.trim() !=
-            base.comfyUiResolutionNodeId.trim() ||
-        _drawingDraft.comfyParamsNodeController.text.trim() !=
-            base.comfyUiParamsNodeId.trim();
+            base.comfyUiBaseUrl.trim();
   }
 
   bool _isLibrarySearchDirty(AppConfig base) {

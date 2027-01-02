@@ -71,10 +71,6 @@ abstract final class ConfigStorageKeys {
   // ComfyUI 模式持久化 Keys
   static const String comfyUiEnabled = 'novelai_comfyui_enabled';
   static const String comfyUiBaseUrl = 'novelai_comfyui_base_url';
-  static const String comfyUiPromptNodeId = 'novelai_comfyui_prompt_node_id';
-  static const String comfyUiResolutionNodeId =
-      'novelai_comfyui_resolution_node_id';
-  static const String comfyUiParamsNodeId = 'novelai_comfyui_params_node_id';
   static const String comfyUiSampler = 'novelai_comfyui_sampler';
   static const String comfyUiScheduler = 'novelai_comfyui_scheduler';
 

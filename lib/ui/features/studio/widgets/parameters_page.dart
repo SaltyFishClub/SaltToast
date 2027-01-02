@@ -9,6 +9,7 @@ import 'package:novelai_harness/ui/core/widgets/app_segmented_controls.dart';
 import 'package:novelai_harness/ui/core/widgets/app_transitions.dart';
 import 'package:novelai_harness/ui/features/studio/view_models/studio_view_model.dart';
 import 'package:novelai_harness/ui/features/studio/widgets/parameters/parameters_advanced_section.dart';
+import 'package:novelai_harness/ui/features/studio/widgets/parameters/parameters_comfy_lora_section.dart';
 import 'package:novelai_harness/ui/features/studio/widgets/parameters/parameters_comfy_sections.dart';
 import 'package:novelai_harness/ui/features/studio/widgets/parameters/parameters_model_section.dart';
 import 'package:novelai_harness/ui/features/studio/widgets/parameters/parameters_seed_and_sampler_row.dart';
@@ -309,8 +310,13 @@ class _ParametersPageState extends State<ParametersPage> {
               enableBlur: false,
               child: ListenableBuilder(
                 listenable: gate(viewModel.comfyUi),
-                builder: (context, _) =>
+                builder: (context, _) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
                     ParametersComfyConnectionCard(viewModel: viewModel),
+                    ParametersComfyModelSection(viewModel: viewModel),
+                  ],
+                ),
               ),
             ),
             AppPanelReveal(
@@ -364,8 +370,14 @@ class _ParametersPageState extends State<ParametersPage> {
                 padding: const EdgeInsets.only(bottom: AppSpacing.mdLg),
                 child: ListenableBuilder(
                   listenable: gate(viewModel.comfyUi),
-                  builder: (context, _) =>
+                  builder: (context, _) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
                       ParametersComfySamplingSection(viewModel: viewModel),
+                      const SizedBox(height: AppSpacing.lg),
+                      ParametersComfyLoraSection(viewModel: viewModel),
+                    ],
+                  ),
                 ),
               ),
             ),

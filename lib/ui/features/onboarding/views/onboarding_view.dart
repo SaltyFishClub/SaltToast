@@ -533,20 +533,24 @@ class _OnboardingViewState extends State<OnboardingView> {
       setStatus: _setDrawingStatus,
       action: () async {
         if (_comfyUiEnabled) {
-          final state = await _controller.verifyComfyUiBridge(
+          final info = await _controller.verifyComfyUiServer(
             _drafts.comfyUiBaseUrl.text,
           );
           if (!mounted) return;
           await _persistDrawingStep();
           if (!mounted) return;
+          final detail = [
+            if (info.comfyUiVersion != null && info.comfyUiVersion!.isNotEmpty)
+              'v${info.comfyUiVersion}',
+            if (info.deviceName != null && info.deviceName!.isNotEmpty)
+              info.deviceName!,
+          ].join(' · ');
           setState(() {
             _completedSteps.add(OnboardingStep.drawing);
             _setDrawingStatus(
               OnboardingNoticeTone.success,
               l10n.onboardingDrawingComfyVerified(
-                state.promptNodeIds.length,
-                state.resolutionNodeIds.length,
-                state.paramsNodeIds.length,
+                detail.isEmpty ? l10n.comfyServerReady : detail,
               ),
             );
           });

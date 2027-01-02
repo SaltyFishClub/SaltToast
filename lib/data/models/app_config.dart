@@ -144,18 +144,13 @@ class AppConfig {
   /// Windows RTX 本地放大倍率 (2 / 4)，默认 2 倍。
   final int rtxUpscaleScale;
 
-  // ComfyUI 模式 (经 PromptToolkit AI Bridge 驱动本地/局域网 ComfyUI 生图)
-  /// 是否启用 ComfyUI 模式：开启后生图改走 Bridge，
+  // ComfyUI 原生直连模式 (通过 ComfyUI REST + WebSocket 驱动本地/局域网生图)
+  /// 是否启用 ComfyUI 模式：开启后生图改走原生 ComfyUI，
   /// 质量词/UC 预设拼接与 Token 上限计数全部旁路
   final bool comfyUiEnabled;
 
   /// ComfyUI 服务地址 (支持局域网地址，方便手机等设备连接)
   final String comfyUiBaseUrl;
-
-  /// 目标节点 ID 覆盖 (空 = 自动取注册表第一个)
-  final String comfyUiPromptNodeId;
-  final String comfyUiResolutionNodeId;
-  final String comfyUiParamsNodeId;
 
   /// ComfyUI 采样器 (空 = 跟随工作流，不下发；
   /// 可选值实时来自服务器 /object_info，如 euler / dpmpp_2m)
@@ -379,9 +374,6 @@ class AppConfig {
     this.rtxUpscaleScale = 2,
     this.comfyUiEnabled = false,
     this.comfyUiBaseUrl = 'http://127.0.0.1:8188',
-    this.comfyUiPromptNodeId = '',
-    this.comfyUiResolutionNodeId = '',
-    this.comfyUiParamsNodeId = '',
     this.comfyUiSampler = '',
     this.comfyUiScheduler = '',
     this.promptSyncEndpoint = '',
@@ -497,9 +489,6 @@ class AppConfig {
     int? rtxUpscaleScale,
     bool? comfyUiEnabled,
     String? comfyUiBaseUrl,
-    String? comfyUiPromptNodeId,
-    String? comfyUiResolutionNodeId,
-    String? comfyUiParamsNodeId,
     String? comfyUiSampler,
     String? comfyUiScheduler,
     String? promptSyncEndpoint,
@@ -655,10 +644,6 @@ class AppConfig {
       rtxUpscaleScale: rtxUpscaleScale ?? this.rtxUpscaleScale,
       comfyUiEnabled: comfyUiEnabled ?? this.comfyUiEnabled,
       comfyUiBaseUrl: comfyUiBaseUrl ?? this.comfyUiBaseUrl,
-      comfyUiPromptNodeId: comfyUiPromptNodeId ?? this.comfyUiPromptNodeId,
-      comfyUiResolutionNodeId:
-          comfyUiResolutionNodeId ?? this.comfyUiResolutionNodeId,
-      comfyUiParamsNodeId: comfyUiParamsNodeId ?? this.comfyUiParamsNodeId,
       comfyUiSampler: comfyUiSampler ?? this.comfyUiSampler,
       comfyUiScheduler: comfyUiScheduler ?? this.comfyUiScheduler,
       promptSyncEndpoint: promptSyncEndpoint ?? this.promptSyncEndpoint,
@@ -817,9 +802,6 @@ class AppConfig {
           rtxUpscaleScale == other.rtxUpscaleScale &&
           comfyUiEnabled == other.comfyUiEnabled &&
           comfyUiBaseUrl == other.comfyUiBaseUrl &&
-          comfyUiPromptNodeId == other.comfyUiPromptNodeId &&
-          comfyUiResolutionNodeId == other.comfyUiResolutionNodeId &&
-          comfyUiParamsNodeId == other.comfyUiParamsNodeId &&
           comfyUiSampler == other.comfyUiSampler &&
           comfyUiScheduler == other.comfyUiScheduler &&
           promptSyncEndpoint == other.promptSyncEndpoint &&
@@ -932,9 +914,6 @@ class AppConfig {
     rtxUpscaleScale,
     comfyUiEnabled,
     comfyUiBaseUrl,
-    comfyUiPromptNodeId,
-    comfyUiResolutionNodeId,
-    comfyUiParamsNodeId,
     comfyUiSampler,
     comfyUiScheduler,
     promptSyncEndpoint,

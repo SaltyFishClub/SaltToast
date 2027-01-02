@@ -3302,22 +3302,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get promptTokenOverLimit => '超过模型 Token 上限，超出部分将被截断';
 
   @override
-  String get vmComfyPushing => '正在向 ComfyUI 推送参数…';
+  String get vmComfyPushing => '正在提交工作流至 ComfyUI…';
 
   @override
-  String vmComfyBridgeUnreachable(String error) {
-    return '无法连接 ComfyUI Bridge：$error';
+  String vmComfyUnreachable(String error) {
+    return '无法连接 ComfyUI：$error';
   }
 
   @override
-  String get vmComfyNoPromptPanel => 'ComfyUI 工作流中未发现 Prompt Panel 节点，请先在画布添加';
+  String get vmComfyNoWorkflow => '尚未同步工作流，请先捕获最近运行或导入 ComfyUI PNG / API JSON';
 
   @override
   String get vmComfyQueued => '已排队，等待 ComfyUI 出图…';
 
   @override
-  String get vmComfyWaitTimeout =>
-      '等待出图超时：请确认 ComfyUI 浏览器画布已打开 (排队需前端在线) 且工作流含 AI Image Output 节点';
+  String vmComfyExecutingNode(String node) {
+    return '正在执行节点 $node…';
+  }
+
+  @override
+  String get vmComfyNoOutputImages =>
+      'ComfyUI 执行完成但未产出图片，请确认工作流包含 SaveImage 或 PreviewImage 节点';
+
+  @override
+  String get vmComfyWaitTimeout => '等待 ComfyUI 出图超时，请检查服务端队列或终端日志';
 
   @override
   String vmComfyFailed(String error) {
@@ -3334,9 +3342,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get comfyStatusDisconnected => 'ComfyUI 未连接';
 
   @override
-  String comfyBridgeNodeSummary(int prompts, int resolutions, int params) {
-    return '提示词面板 $prompts · 分辨率 $resolutions · 参数面板 $params';
-  }
+  String get comfyServerReady => '服务在线';
 
   @override
   String get comfyBackendNovelAI => 'NovelAI';
@@ -3345,8 +3351,61 @@ class AppLocalizationsZh extends AppLocalizations {
   String get comfyBackendComfyUI => 'ComfyUI';
 
   @override
-  String get comfyBridgeNoPanelHint =>
-      '工作流缺少 Prompt Panel 节点；需安装 PromptToolkit 插件并在 ComfyUI 画布中添加节点后保持浏览器画布打开';
+  String get comfyWorkflowSectionTitle => '工作流';
+
+  @override
+  String get comfyWorkflowEmptyHint =>
+      '尚未同步工作流，在 ComfyUI 跑一次图后点「捕获最近」，或直接导入 PNG / API JSON';
+
+  @override
+  String get comfyCaptureLatestAction => '捕获最近';
+
+  @override
+  String get comfyImportWorkflowAction => '导入';
+
+  @override
+  String get comfyRenameWorkflowTitle => '重命名工作流';
+
+  @override
+  String get comfyDeleteWorkflowTooltip => '删除工作流';
+
+  @override
+  String comfyWorkflowNodeSummary(int nodes) {
+    return '$nodes 个节点';
+  }
+
+  @override
+  String get comfyModelsSectionTitle => '模型组件';
+
+  @override
+  String get comfyLoraSectionTitle => 'LoRA 组合';
+
+  @override
+  String get comfyLoraAddAction => '添加 LoRA';
+
+  @override
+  String get comfyLoraEmptyHint => '未添加 LoRA';
+
+  @override
+  String get comfyLoraModelStrength => '模型';
+
+  @override
+  String get comfyLoraClipStrength => 'CLIP';
+
+  @override
+  String get comfyLoraComboSaveAction => '存为组合';
+
+  @override
+  String get comfyLoraComboApplyAction => '载入组合';
+
+  @override
+  String get comfyLoraComboNameHint => '输入 LoRA 组合名称';
+
+  @override
+  String get comfyLoraNoSourceHint => '当前工作流未识别主模型源，暂不支持动态注入 LoRA';
+
+  @override
+  String get comfyLoraNoneAvailable => '服务器未返回可用 LoRA';
 
   @override
   String get comfySchedulerLabel => '调度器';
@@ -3365,18 +3424,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsComfyBaseUrlHint => 'http://192.168.1.20:8188';
-
-  @override
-  String get settingsComfyNodeIdsTitle => '目标节点 ID (可选)';
-
-  @override
-  String get settingsComfyPromptNodeHint => 'Prompt Panel 节点 ID';
-
-  @override
-  String get settingsComfyResolutionNodeHint => 'Resolution Master 节点 ID';
-
-  @override
-  String get settingsComfyParamsNodeHint => 'Params Panel 节点 ID';
 
   @override
   String get settingsCacheModeAuto => '自动';
@@ -7701,7 +7748,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingDrawingTitle => '配置绘图引擎';
 
   @override
-  String get onboardingDrawingSubtitle => '选择 NovelAI 官方接口或本地 ComfyUI Bridge';
+  String get onboardingDrawingSubtitle => '选择 NovelAI 官方接口或本地 ComfyUI 服务';
 
   @override
   String get onboardingDrawingEngineLabel => '绘图引擎';
@@ -7728,12 +7775,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String onboardingDrawingComfyVerified(
-    int prompts,
-    int resolutions,
-    int params,
-  ) {
-    return '连接正常 · 提示词 $prompts / 分辨率 $resolutions / 参数 $params';
+  String onboardingDrawingComfyVerified(String detail) {
+    return '连接正常 · $detail';
   }
 
   @override
@@ -7834,7 +7877,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get studioTourEngineDesc =>
-      '在参数页顶部可随时切换 NovelAI 官方接口或本地 ComfyUI Bridge，下方参数区会自动切换为对应引擎的设置项。';
+      '在参数页顶部可随时切换 NovelAI 官方接口或本地 ComfyUI 服务，下方参数区会自动切换为对应引擎的设置项。';
 
   @override
   String get studioTourEnginePreviewNovelAi => '预览 NovelAI';

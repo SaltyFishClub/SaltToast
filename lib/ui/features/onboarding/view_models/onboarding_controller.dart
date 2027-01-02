@@ -282,12 +282,12 @@ class OnboardingController {
     return _novelAiService.fetchAccountInfo(apiKey: apiKey.trim());
   }
 
-  /// 探测 ComfyUI PromptToolkit AI Bridge 连通性。
-  Future<ComfyUiBridgeState> verifyComfyUiBridge(String baseUrl) async {
+  /// 探测原生 ComfyUI 服务器连通性与 GPU / 版本信息 (`GET /system_stats`)。
+  Future<ComfyUiServerInfo> verifyComfyUiServer(String baseUrl) async {
     final normalized = _normalizeComfyBaseUrl(baseUrl);
     final service = ComfyUiService(baseUrl: normalized);
     try {
-      return await service.fetchBridgeState();
+      return await service.fetchServerInfo();
     } finally {
       service.close();
     }

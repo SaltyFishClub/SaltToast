@@ -255,6 +255,7 @@ class StudioViewModel extends ChangeNotifier
     comfyUi = ComfyUiController(
       host: _StudioComfyUiHost(this),
       repository: _repository,
+      filePickerService: _filePickerService,
     );
     // 工作台参数 / 多角色 / 参考引导独立领域控制器
     workbench = WorkbenchController(

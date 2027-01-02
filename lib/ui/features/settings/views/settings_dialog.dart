@@ -759,10 +759,6 @@ class _SettingsDialogState extends State<SettingsDialog> {
       rtxUpscaleScale: _drawingDraft.rtxUpscaleScale,
       comfyUiEnabled: _drawingDraft.comfyUiEnabled,
       comfyUiBaseUrl: _drawingDraft.comfyBaseUrlController.text.trim(),
-      comfyUiPromptNodeId: _drawingDraft.comfyPromptNodeController.text.trim(),
-      comfyUiResolutionNodeId: _drawingDraft.comfyResolutionNodeController.text
-          .trim(),
-      comfyUiParamsNodeId: _drawingDraft.comfyParamsNodeController.text.trim(),
       promptSyncEndpoint: _cloudSyncDraft.endpointController.text.trim(),
       promptSyncToken: _cloudSyncDraft.tokenController.text.trim(),
       promptSyncNamespace:

@@ -72,7 +72,7 @@ class OnboardingDrawingStep extends StatelessWidget {
                   AppSegmentedItem(
                     value: true,
                     icon: Icons.hub_outlined,
-                    label: 'ComfyUI Bridge',
+                    label: 'ComfyUI',
                   ),
                 ],
                 onValueChanged: isVerifying ? null : onEngineChanged,

@@ -533,62 +533,14 @@ class _ProtectionAndModeSectionState extends State<_ProtectionAndModeSection>
           visible: _draft.comfyUiEnabled,
           enableBlur: false,
           child: AppNestedGroup(
-            child: Column(
-              spacing: AppSpacing.xs,
-              children: [
-                AppSettingTile(
-                  title: l10n.settingsComfyBaseUrlTitle,
-                  control: AppTextField(
-                    controller: _draft.comfyBaseUrlController,
-                    hintText: l10n.settingsComfyBaseUrlHint,
-                    maxWidth: AppFormMetrics.fieldWidth,
-                    fillColor: colors.cardBackground,
-                  ),
-                ),
-                AppSettingTile(
-                  title: l10n.settingsComfyNodeIdsTitle,
-                  bottomChild: LayoutBuilder(
-                    builder: (context, constraints) {
-                      final promptField = AppTextField(
-                        controller: _draft.comfyPromptNodeController,
-                        hintText: l10n.settingsComfyPromptNodeHint,
-                        fillColor: colors.cardBackground,
-                      );
-                      final resolutionField = AppTextField(
-                        controller: _draft.comfyResolutionNodeController,
-                        hintText: l10n.settingsComfyResolutionNodeHint,
-                        fillColor: colors.cardBackground,
-                      );
-                      final paramsField = AppTextField(
-                        controller: _draft.comfyParamsNodeController,
-                        hintText: l10n.settingsComfyParamsNodeHint,
-                        fillColor: colors.cardBackground,
-                      );
-                      if (constraints.maxWidth < 420) {
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            promptField,
-                            const SizedBox(height: AppSpacing.sm),
-                            resolutionField,
-                            const SizedBox(height: AppSpacing.sm),
-                            paramsField,
-                          ],
-                        );
-                      }
-                      return Row(
-                        children: [
-                          Expanded(child: promptField),
-                          const SizedBox(width: AppSpacing.sm),
-                          Expanded(child: resolutionField),
-                          const SizedBox(width: AppSpacing.sm),
-                          Expanded(child: paramsField),
-                        ],
-                      );
-                    },
-                  ),
-                ),
-              ],
+            child: AppSettingTile(
+              title: l10n.settingsComfyBaseUrlTitle,
+              control: AppTextField(
+                controller: _draft.comfyBaseUrlController,
+                hintText: l10n.settingsComfyBaseUrlHint,
+                maxWidth: AppFormMetrics.fieldWidth,
+                fillColor: colors.cardBackground,
+              ),
             ),
           ),
         ),

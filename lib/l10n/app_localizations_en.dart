@@ -3514,23 +3514,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'Over the model token limit; excess tokens will be truncated';
 
   @override
-  String get vmComfyPushing => 'Pushing parameters to ComfyUI...';
+  String get vmComfyPushing => 'Submitting workflow to ComfyUI...';
 
   @override
-  String vmComfyBridgeUnreachable(String error) {
-    return 'Cannot reach the ComfyUI Bridge: $error';
+  String vmComfyUnreachable(String error) {
+    return 'Cannot reach ComfyUI: $error';
   }
 
   @override
-  String get vmComfyNoPromptPanel =>
-      'No Prompt Panel node found in the ComfyUI workflow; add one on the canvas first';
+  String get vmComfyNoWorkflow =>
+      'No workflow synced yet; capture latest from ComfyUI or import a PNG / API JSON first';
 
   @override
   String get vmComfyQueued => 'Queued, waiting for ComfyUI to finish...';
 
   @override
+  String vmComfyExecutingNode(String node) {
+    return 'Executing node $node...';
+  }
+
+  @override
+  String get vmComfyNoOutputImages =>
+      'ComfyUI finished without producing images; make sure the workflow has a SaveImage or PreviewImage node';
+
+  @override
   String get vmComfyWaitTimeout =>
-      'Timed out waiting for an image: keep the ComfyUI browser canvas open (queueing needs the frontend online) and make sure the workflow has an AI Image Output node';
+      'Timed out waiting for ComfyUI output; check the server queue or console logs';
 
   @override
   String vmComfyFailed(String error) {
@@ -3547,9 +3556,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get comfyStatusDisconnected => 'ComfyUI disconnected';
 
   @override
-  String comfyBridgeNodeSummary(int prompts, int resolutions, int params) {
-    return 'Prompt panels $prompts · Resolutions $resolutions · Params panels $params';
-  }
+  String get comfyServerReady => 'Server online';
 
   @override
   String get comfyBackendNovelAI => 'NovelAI';
@@ -3558,8 +3565,62 @@ class AppLocalizationsEn extends AppLocalizations {
   String get comfyBackendComfyUI => 'ComfyUI';
 
   @override
-  String get comfyBridgeNoPanelHint =>
-      'The workflow has no Prompt Panel node; install the PromptToolkit plugin, add its nodes on the ComfyUI canvas, and keep the browser canvas open';
+  String get comfyWorkflowSectionTitle => 'Workflow';
+
+  @override
+  String get comfyWorkflowEmptyHint =>
+      'No workflow synced yet. Run once in ComfyUI and tap Capture latest, or import PNG / API JSON.';
+
+  @override
+  String get comfyCaptureLatestAction => 'Capture latest';
+
+  @override
+  String get comfyImportWorkflowAction => 'Import';
+
+  @override
+  String get comfyRenameWorkflowTitle => 'Rename workflow';
+
+  @override
+  String get comfyDeleteWorkflowTooltip => 'Delete workflow';
+
+  @override
+  String comfyWorkflowNodeSummary(int nodes) {
+    return '$nodes nodes';
+  }
+
+  @override
+  String get comfyModelsSectionTitle => 'Model components';
+
+  @override
+  String get comfyLoraSectionTitle => 'LoRA stack';
+
+  @override
+  String get comfyLoraAddAction => 'Add LoRA';
+
+  @override
+  String get comfyLoraEmptyHint => 'No LoRAs added';
+
+  @override
+  String get comfyLoraModelStrength => 'Model';
+
+  @override
+  String get comfyLoraClipStrength => 'CLIP';
+
+  @override
+  String get comfyLoraComboSaveAction => 'Save combo';
+
+  @override
+  String get comfyLoraComboApplyAction => 'Load combo';
+
+  @override
+  String get comfyLoraComboNameHint => 'Enter LoRA combo name';
+
+  @override
+  String get comfyLoraNoSourceHint =>
+      'No base model source detected in this workflow for dynamic LoRA injection';
+
+  @override
+  String get comfyLoraNoneAvailable => 'No LoRAs available on server';
 
   @override
   String get comfySchedulerLabel => 'Scheduler';
@@ -3579,18 +3640,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsComfyBaseUrlHint => 'http://192.168.1.20:8188';
-
-  @override
-  String get settingsComfyNodeIdsTitle => 'Target node IDs (optional)';
-
-  @override
-  String get settingsComfyPromptNodeHint => 'Prompt Panel node ID';
-
-  @override
-  String get settingsComfyResolutionNodeHint => 'Resolution Master node ID';
-
-  @override
-  String get settingsComfyParamsNodeHint => 'Params Panel node ID';
 
   @override
   String get settingsCacheModeAuto => 'Automatic';
@@ -8099,7 +8148,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingDrawingSubtitle =>
-      'Connect NovelAI API or a local ComfyUI Bridge.';
+      'Connect NovelAI API or a local ComfyUI server.';
 
   @override
   String get onboardingDrawingEngineLabel => 'Engine';
@@ -8126,12 +8175,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String onboardingDrawingComfyVerified(
-    int prompts,
-    int resolutions,
-    int params,
-  ) {
-    return 'Connected · Prompts $prompts / Resolutions $resolutions / Params $params';
+  String onboardingDrawingComfyVerified(String detail) {
+    return 'Connected · $detail';
   }
 
   @override
@@ -8234,7 +8279,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get studioTourEngineDesc =>
-      'Switch between NovelAI official API and local ComfyUI Bridge at the top of Parameters. Controls below automatically adapt to the selected engine.';
+      'Switch between NovelAI official API and a local ComfyUI server at the top of Parameters. Controls below automatically adapt to the selected engine.';
 
   @override
   String get studioTourEnginePreviewNovelAi => 'Preview NovelAI';

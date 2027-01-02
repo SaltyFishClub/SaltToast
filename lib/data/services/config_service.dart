@@ -243,12 +243,6 @@ abstract class _ConfigServiceCore {
       comfyUiBaseUrl:
           prefs.getString(ConfigStorageKeys.comfyUiBaseUrl) ??
           'http://127.0.0.1:8188',
-      comfyUiPromptNodeId:
-          prefs.getString(ConfigStorageKeys.comfyUiPromptNodeId) ?? '',
-      comfyUiResolutionNodeId:
-          prefs.getString(ConfigStorageKeys.comfyUiResolutionNodeId) ?? '',
-      comfyUiParamsNodeId:
-          prefs.getString(ConfigStorageKeys.comfyUiParamsNodeId) ?? '',
       comfyUiSampler: prefs.getString(ConfigStorageKeys.comfyUiSampler) ?? '',
       comfyUiScheduler:
           prefs.getString(ConfigStorageKeys.comfyUiScheduler) ?? '',

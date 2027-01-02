@@ -2060,18 +2060,27 @@
   "promptTokenBreakdownCharacterNegatives": "角色负面",
   "promptTokenFeatureLimited": "超过文字渲染支持上限，文字渲染功能受限",
   "promptTokenOverLimit": "超过模型 Token 上限，超出部分将被截断",
-  "vmComfyPushing": "正在向 ComfyUI 推送参数…",
-  "vmComfyBridgeUnreachable": "无法连接 ComfyUI Bridge：{error}",
-  "@vmComfyBridgeUnreachable": {
+  "vmComfyPushing": "正在提交工作流至 ComfyUI…",
+  "vmComfyUnreachable": "无法连接 ComfyUI：{error}",
+  "@vmComfyUnreachable": {
     "placeholders": {
       "error": {
         "type": "String"
       }
     }
   },
-  "vmComfyNoPromptPanel": "ComfyUI 工作流中未发现 Prompt Panel 节点，请先在画布添加",
+  "vmComfyNoWorkflow": "尚未同步工作流，请先捕获最近运行或导入 ComfyUI PNG / API JSON",
   "vmComfyQueued": "已排队，等待 ComfyUI 出图…",
-  "vmComfyWaitTimeout": "等待出图超时：请确认 ComfyUI 浏览器画布已打开 (排队需前端在线) 且工作流含 AI Image Output 节点",
+  "vmComfyExecutingNode": "正在执行节点 {node}…",
+  "@vmComfyExecutingNode": {
+    "placeholders": {
+      "node": {
+        "type": "String"
+      }
+    }
+  },
+  "vmComfyNoOutputImages": "ComfyUI 执行完成但未产出图片，请确认工作流包含 SaveImage 或 PreviewImage 节点",
+  "vmComfyWaitTimeout": "等待 ComfyUI 出图超时，请检查服务端队列或终端日志",
   "vmComfyFailed": "ComfyUI 生图失败：{error}",
   "@vmComfyFailed": {
     "placeholders": {
@@ -2083,33 +2092,40 @@
   "comfyStatusConnected": "ComfyUI 已连接",
   "comfyStatusConnecting": "正在连接 ComfyUI…",
   "comfyStatusDisconnected": "ComfyUI 未连接",
-  "comfyBridgeNodeSummary": "提示词面板 {prompts} · 分辨率 {resolutions} · 参数面板 {params}",
-  "@comfyBridgeNodeSummary": {
+  "comfyServerReady": "服务在线",
+  "comfyBackendNovelAI": "NovelAI",
+  "comfyBackendComfyUI": "ComfyUI",
+  "comfyWorkflowSectionTitle": "工作流",
+  "comfyWorkflowEmptyHint": "尚未同步工作流，在 ComfyUI 跑一次图后点「捕获最近」，或直接导入 PNG / API JSON",
+  "comfyCaptureLatestAction": "捕获最近",
+  "comfyImportWorkflowAction": "导入",
+  "comfyRenameWorkflowTitle": "重命名工作流",
+  "comfyDeleteWorkflowTooltip": "删除工作流",
+  "comfyWorkflowNodeSummary": "{nodes} 个节点",
+  "@comfyWorkflowNodeSummary": {
     "placeholders": {
-      "prompts": {
-        "type": "int"
-      },
-      "resolutions": {
-        "type": "int"
-      },
-      "params": {
+      "nodes": {
         "type": "int"
       }
     }
   },
-  "comfyBackendNovelAI": "NovelAI",
-  "comfyBackendComfyUI": "ComfyUI",
-  "comfyBridgeNoPanelHint": "工作流缺少 Prompt Panel 节点；需安装 PromptToolkit 插件并在 ComfyUI 画布中添加节点后保持浏览器画布打开",
+  "comfyModelsSectionTitle": "模型组件",
+  "comfyLoraSectionTitle": "LoRA 组合",
+  "comfyLoraAddAction": "添加 LoRA",
+  "comfyLoraEmptyHint": "未添加 LoRA",
+  "comfyLoraModelStrength": "模型",
+  "comfyLoraClipStrength": "CLIP",
+  "comfyLoraComboSaveAction": "存为组合",
+  "comfyLoraComboApplyAction": "载入组合",
+  "comfyLoraComboNameHint": "输入 LoRA 组合名称",
+  "comfyLoraNoSourceHint": "当前工作流未识别主模型源，暂不支持动态注入 LoRA",
+  "comfyLoraNoneAvailable": "服务器未返回可用 LoRA",
   "comfySchedulerLabel": "调度器",
   "comfyFollowWorkflow": "跟随工作流",
   "comfyOptionsPendingHint": "连接 ComfyUI 后自动获取可用采样器与调度器",
   "settingsComfyEnabledTitle": "启用 ComfyUI 模式",
   "settingsComfyBaseUrlTitle": "服务地址",
   "settingsComfyBaseUrlHint": "http://192.168.1.20:8188",
-  "settingsComfyNodeIdsTitle": "目标节点 ID (可选)",
-  "settingsComfyPromptNodeHint": "Prompt Panel 节点 ID",
-  "settingsComfyResolutionNodeHint": "Resolution Master 节点 ID",
-  "settingsComfyParamsNodeHint": "Params Panel 节点 ID",
   "settingsCacheModeAuto": "自动",
   "settingsCacheModeOff": "不发送缓存标记",
   "settingsCacheAffinity": "会话亲和请求头",
@@ -4794,7 +4810,7 @@
   "onboardingCloudSyncEnterNow": "直接进入工作台",
   "onboardingCloudSyncMissingFields": "请先填写 Worker 地址与同步令牌",
   "onboardingDrawingTitle": "配置绘图引擎",
-  "onboardingDrawingSubtitle": "选择 NovelAI 官方接口或本地 ComfyUI Bridge",
+  "onboardingDrawingSubtitle": "选择 NovelAI 官方接口或本地 ComfyUI 服务",
   "onboardingDrawingEngineLabel": "绘图引擎",
   "onboardingDrawingNovelaiKeyLabel": "NovelAI API Key",
   "onboardingDrawingNovelaiKeyHint": "粘贴 Persistent API Token（pst-...）",
@@ -4812,17 +4828,11 @@
       }
     }
   },
-  "onboardingDrawingComfyVerified": "连接正常 · 提示词 {prompts} / 分辨率 {resolutions} / 参数 {params}",
+  "onboardingDrawingComfyVerified": "连接正常 · {detail}",
   "@onboardingDrawingComfyVerified": {
     "placeholders": {
-      "prompts": {
-        "type": "int"
-      },
-      "resolutions": {
-        "type": "int"
-      },
-      "params": {
-        "type": "int"
+      "detail": {
+        "type": "String"
       }
     }
   },
@@ -4873,7 +4883,7 @@
   "studioTourAccountTitle": "账号切换、添加与刷新",
   "studioTourAccountDesc": "点击顶部状态区可实时刷新点数与 V5 体力；点开账号切换面板可在多个 NovelAI 账号间切换、并发刷新余额或添加新 Key。",
   "studioTourEngineTitle": "NovelAI 与 ComfyUI 切换",
-  "studioTourEngineDesc": "在参数页顶部可随时切换 NovelAI 官方接口或本地 ComfyUI Bridge，下方参数区会自动切换为对应引擎的设置项。",
+  "studioTourEngineDesc": "在参数页顶部可随时切换 NovelAI 官方接口或本地 ComfyUI 服务，下方参数区会自动切换为对应引擎的设置项。",
   "studioTourEnginePreviewNovelAi": "预览 NovelAI",
   "studioTourEnginePreviewComfyUi": "预览 ComfyUI",
   "studioTourModelTitle": "切换绘图模型与算力档",

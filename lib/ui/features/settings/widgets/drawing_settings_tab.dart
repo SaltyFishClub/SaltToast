@@ -99,15 +99,6 @@ class DrawingSettingsDraft implements NotifiableSettingsDraft {
       comfyBaseUrlController = TextEditingController(
         text: config.comfyUiBaseUrl,
       ),
-      comfyPromptNodeController = TextEditingController(
-        text: config.comfyUiPromptNodeId,
-      ),
-      comfyResolutionNodeController = TextEditingController(
-        text: config.comfyUiResolutionNodeId,
-      ),
-      comfyParamsNodeController = TextEditingController(
-        text: config.comfyUiParamsNodeId,
-      ),
       enableStreamPreview = config.enableStreamPreview,
       opusFreeMode = config.opusFreeMode,
       model = config.defaultModel,
@@ -156,9 +147,6 @@ class DrawingSettingsDraft implements NotifiableSettingsDraft {
     saveDirController,
     saveTemplateController,
     comfyBaseUrlController,
-    comfyPromptNodeController,
-    comfyResolutionNodeController,
-    comfyParamsNodeController,
   ];
 
   final List<NovelAiKeyDraftEntry> naiKeyEntries = [];
@@ -305,9 +293,6 @@ class DrawingSettingsDraft implements NotifiableSettingsDraft {
   double scale;
 
   final TextEditingController comfyBaseUrlController;
-  final TextEditingController comfyPromptNodeController;
-  final TextEditingController comfyResolutionNodeController;
-  final TextEditingController comfyParamsNodeController;
   bool comfyUiEnabled;
   int rtxUpscaleScale;
 

@@ -2060,18 +2060,27 @@
   "promptTokenBreakdownCharacterNegatives": "Character negatives",
   "promptTokenFeatureLimited": "Over the text rendering support limit; text rendering is limited",
   "promptTokenOverLimit": "Over the model token limit; excess tokens will be truncated",
-  "vmComfyPushing": "Pushing parameters to ComfyUI...",
-  "vmComfyBridgeUnreachable": "Cannot reach the ComfyUI Bridge: {error}",
-  "@vmComfyBridgeUnreachable": {
+  "vmComfyPushing": "Submitting workflow to ComfyUI...",
+  "vmComfyUnreachable": "Cannot reach ComfyUI: {error}",
+  "@vmComfyUnreachable": {
     "placeholders": {
       "error": {
         "type": "String"
       }
     }
   },
-  "vmComfyNoPromptPanel": "No Prompt Panel node found in the ComfyUI workflow; add one on the canvas first",
+  "vmComfyNoWorkflow": "No workflow synced yet; capture latest from ComfyUI or import a PNG / API JSON first",
   "vmComfyQueued": "Queued, waiting for ComfyUI to finish...",
-  "vmComfyWaitTimeout": "Timed out waiting for an image: keep the ComfyUI browser canvas open (queueing needs the frontend online) and make sure the workflow has an AI Image Output node",
+  "vmComfyExecutingNode": "Executing node {node}...",
+  "@vmComfyExecutingNode": {
+    "placeholders": {
+      "node": {
+        "type": "String"
+      }
+    }
+  },
+  "vmComfyNoOutputImages": "ComfyUI finished without producing images; make sure the workflow has a SaveImage or PreviewImage node",
+  "vmComfyWaitTimeout": "Timed out waiting for ComfyUI output; check the server queue or console logs",
   "vmComfyFailed": "ComfyUI generation failed: {error}",
   "@vmComfyFailed": {
     "placeholders": {
@@ -2083,33 +2092,40 @@
   "comfyStatusConnected": "ComfyUI connected",
   "comfyStatusConnecting": "Connecting to ComfyUI...",
   "comfyStatusDisconnected": "ComfyUI disconnected",
-  "comfyBridgeNodeSummary": "Prompt panels {prompts} · Resolutions {resolutions} · Params panels {params}",
-  "@comfyBridgeNodeSummary": {
+  "comfyServerReady": "Server online",
+  "comfyBackendNovelAI": "NovelAI",
+  "comfyBackendComfyUI": "ComfyUI",
+  "comfyWorkflowSectionTitle": "Workflow",
+  "comfyWorkflowEmptyHint": "No workflow synced yet. Run once in ComfyUI and tap Capture latest, or import PNG / API JSON.",
+  "comfyCaptureLatestAction": "Capture latest",
+  "comfyImportWorkflowAction": "Import",
+  "comfyRenameWorkflowTitle": "Rename workflow",
+  "comfyDeleteWorkflowTooltip": "Delete workflow",
+  "comfyWorkflowNodeSummary": "{nodes} nodes",
+  "@comfyWorkflowNodeSummary": {
     "placeholders": {
-      "prompts": {
-        "type": "int"
-      },
-      "resolutions": {
-        "type": "int"
-      },
-      "params": {
+      "nodes": {
         "type": "int"
       }
     }
   },
-  "comfyBackendNovelAI": "NovelAI",
-  "comfyBackendComfyUI": "ComfyUI",
-  "comfyBridgeNoPanelHint": "The workflow has no Prompt Panel node; install the PromptToolkit plugin, add its nodes on the ComfyUI canvas, and keep the browser canvas open",
+  "comfyModelsSectionTitle": "Model components",
+  "comfyLoraSectionTitle": "LoRA stack",
+  "comfyLoraAddAction": "Add LoRA",
+  "comfyLoraEmptyHint": "No LoRAs added",
+  "comfyLoraModelStrength": "Model",
+  "comfyLoraClipStrength": "CLIP",
+  "comfyLoraComboSaveAction": "Save combo",
+  "comfyLoraComboApplyAction": "Load combo",
+  "comfyLoraComboNameHint": "Enter LoRA combo name",
+  "comfyLoraNoSourceHint": "No base model source detected in this workflow for dynamic LoRA injection",
+  "comfyLoraNoneAvailable": "No LoRAs available on server",
   "comfySchedulerLabel": "Scheduler",
   "comfyFollowWorkflow": "Follow workflow",
   "comfyOptionsPendingHint": "Connect to ComfyUI to fetch the available samplers and schedulers",
   "settingsComfyEnabledTitle": "Enable ComfyUI mode",
   "settingsComfyBaseUrlTitle": "Server address",
   "settingsComfyBaseUrlHint": "http://192.168.1.20:8188",
-  "settingsComfyNodeIdsTitle": "Target node IDs (optional)",
-  "settingsComfyPromptNodeHint": "Prompt Panel node ID",
-  "settingsComfyResolutionNodeHint": "Resolution Master node ID",
-  "settingsComfyParamsNodeHint": "Params Panel node ID",
   "settingsCacheModeAuto": "Automatic",
   "settingsCacheModeOff": "No cache control",
   "settingsCacheAffinity": "Session affinity headers",
@@ -4794,7 +4810,7 @@
   "onboardingCloudSyncEnterNow": "Enter Studio Now",
   "onboardingCloudSyncMissingFields": "Enter Worker URL and sync token first",
   "onboardingDrawingTitle": "Image Engine",
-  "onboardingDrawingSubtitle": "Connect NovelAI API or a local ComfyUI Bridge.",
+  "onboardingDrawingSubtitle": "Connect NovelAI API or a local ComfyUI server.",
   "onboardingDrawingEngineLabel": "Engine",
   "onboardingDrawingNovelaiKeyLabel": "NovelAI API Key",
   "onboardingDrawingNovelaiKeyHint": "Paste Persistent API Token (pst-...)",
@@ -4812,17 +4828,11 @@
       }
     }
   },
-  "onboardingDrawingComfyVerified": "Connected · Prompts {prompts} / Resolutions {resolutions} / Params {params}",
+  "onboardingDrawingComfyVerified": "Connected · {detail}",
   "@onboardingDrawingComfyVerified": {
     "placeholders": {
-      "prompts": {
-        "type": "int"
-      },
-      "resolutions": {
-        "type": "int"
-      },
-      "params": {
-        "type": "int"
+      "detail": {
+        "type": "String"
       }
     }
   },
@@ -4873,7 +4883,7 @@
   "studioTourAccountTitle": "Accounts, Switching & Refresh",
   "studioTourAccountDesc": "Tap the top status bar to refresh Anlas and V5 stamina. Open the account switcher to switch between NovelAI keys, refresh all balances, or add new keys.",
   "studioTourEngineTitle": "NovelAI / ComfyUI Switch",
-  "studioTourEngineDesc": "Switch between NovelAI official API and local ComfyUI Bridge at the top of Parameters. Controls below automatically adapt to the selected engine.",
+  "studioTourEngineDesc": "Switch between NovelAI official API and a local ComfyUI server at the top of Parameters. Controls below automatically adapt to the selected engine.",
   "studioTourEnginePreviewNovelAi": "Preview NovelAI",
   "studioTourEnginePreviewComfyUi": "Preview ComfyUI",
   "studioTourModelTitle": "Model & Effort Selection",

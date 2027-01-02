@@ -133,6 +133,20 @@ class _PromptExtensionDeckState extends State<PromptExtensionDeck> {
     final supported = limit > 0;
     final isFull = viewModel.workbench.isCharacterPromptFull;
     final isAffixesEnabled = params.applyFixedPrompts;
+    if (viewModel.isComfyUiMode) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _buildFixedAffixesToolbar(
+            viewModel: viewModel,
+            isAffixesEnabled: isAffixesEnabled,
+            params: params,
+          ),
+          const SizedBox(height: AppSpacing.smMd),
+          _buildFixedAffixesContent(viewModel),
+        ],
+      );
+    }
     final isNarrow = MediaQuery.sizeOf(context).width < 900;
 
     return RawGestureDetector(
